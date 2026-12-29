@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#0057b8" />
-<meta name="description" content="Flags in AmEx: match flags to countries on a giant globe in the American Express Stadium. Score as many goals as you can in 2 minutes." />
+<meta name="description" content="Flags in AmEx: match flags to countries on a giant globe in the American Express Stadium. Choose 1 to 10 minutes and score as many goals as you can." />
 <!-- Installable web app (Flags in AmEx): manifest, icons, iPad home-screen support.
      All paths are relative so they work under the /amexflags/ GitHub Pages subpath.
      GitHub repo files for install + offline (exact paths, push all of them):
@@ -122,7 +122,10 @@
   }
   #hintBtn { border: 4px solid #b7791f; background: #ffd94d; color: #5c3d00; }
   #passBtn { border: 4px solid #c2410c; background: #ff8a3d; color: #fff; text-shadow: 0 1px 2px rgba(124,45,18,.45); }
-  #hintBtn:active, #passBtn:active:not(:disabled) { transform: scale(.96); }
+  #hintBtn:active:not(:disabled), #passBtn:active:not(:disabled) { transform: scale(.96); }
+  #hintBtn:disabled { opacity: .45; filter: grayscale(.5); cursor: not-allowed; box-shadow: none; }
+  #triesRow { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 3px; font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: #5b7a99; }
+  #triesDots { font-size: 15px; letter-spacing: .18em; color: #c2410c; line-height: 1; }
   #passBtn:disabled { opacity: .45; filter: grayscale(.5); cursor: not-allowed; box-shadow: none; }
   #dragFlag {
     position: fixed; z-index: 60; width: 150px; height: 100px; object-fit: contain;
@@ -130,6 +133,26 @@
     box-shadow: 0 18px 40px rgba(3,30,60,.5); pointer-events: none; display: none;
     transform: translate(-50%, -60%) rotate(-4deg);
   }
+
+  /* ---------- Answer label (Pass / 5 wrong tries reveal) ---------- */
+  #answerLabel {
+    position: fixed; left: 50%; top: 40%; z-index: 34; pointer-events: none;
+    transform: translate(-50%, -118%) scale(.82); opacity: 0;
+    transition: opacity .18s ease, transform .18s ease;
+    display: flex; align-items: center; gap: 10px; max-width: min(88vw, 430px);
+    background: #ffd94d; color: #0b2a4a; border: 4px solid #fff; border-radius: 999px;
+    padding: 7px 20px 7px 9px; box-shadow: 0 14px 34px rgba(3,30,60,.45);
+    font-family: ui-rounded, "Baloo 2", system-ui, sans-serif; font-weight: 800;
+    font-size: clamp(22px, 4.6vw, 34px); line-height: 1.05; white-space: nowrap;
+  }
+  #answerLabel.show { opacity: 1; transform: translate(-50%, -118%) scale(1); }
+  #answerLabel::after {
+    content: ""; position: absolute; left: 50%; bottom: -15px; transform: translateX(-50%);
+    border-left: 11px solid transparent; border-right: 11px solid transparent;
+    border-top: 15px solid #ffd94d; filter: drop-shadow(0 3px 2px rgba(3,30,60,.25));
+  }
+  #answerFlag { width: 54px; height: 36px; object-fit: contain; background: #fff; border: 2px solid rgba(11,42,74,.35); border-radius: 7px; }
+  @media (prefers-reduced-motion: reduce) { #answerLabel { transition: none; } }
 
   /* ---------- Zoom ---------- */
   #zoomCtl {
@@ -218,6 +241,21 @@
   }
   .secondBtn:active { transform: scale(.98); }
   .credit { margin: 14px 0 0; font-size: 11.5px; font-weight: 700; color: #8aa5bd; }
+  .timeSetting {
+    margin: 0 auto 4px; max-width: 420px; background: #eaf4ff;
+    border: 3px solid #bcd9f7; border-radius: 22px; padding: 12px 14px 10px;
+  }
+  .timeLabel { font-size: 12px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: #0057b8; }
+  .timeControls { display: grid; grid-template-columns: 60px 1fr 60px; align-items: center; gap: 12px; margin-top: 7px; }
+  .timeBtn {
+    width: 60px; height: 60px; border-radius: 50%; border: 3px solid #0057b8;
+    background: #fff; color: #0057b8; font-family: inherit; font-size: 34px; font-weight: 900; line-height: 1;
+    cursor: pointer; box-shadow: 0 5px 0 #9fc6ee;
+  }
+  .timeBtn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #9fc6ee; }
+  .timeBtn:disabled { opacity: .35; cursor: not-allowed; box-shadow: none; }
+  #timeValue { font-family: ui-rounded, "Baloo 2", system-ui, sans-serif; font-size: clamp(28px, 6vw, 36px); font-weight: 800; color: #0b2a4a; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .timeRange { margin-top: 6px; font-size: 12.5px; font-weight: 800; color: #5b7a99; }
   #pauseFlag { width: 170px; height: 114px; object-fit: contain; border: 3px solid #d7e6f5; border-radius: 12px; background: #f4f9ff; }
   .statRow { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 14px 0 6px; }
   .stat { flex: 1 1 96px; background: #eaf4ff; border: 3px solid #bcd9f7; border-radius: 18px; padding: 10px 4px; }
@@ -247,6 +285,9 @@
     #zoomCtl { right: 8px; }
     .zoomBtn { width: 50px; height: 50px; }
     #message { top: calc(112px + env(safe-area-inset-top, 0px)); }
+    .timeControls { grid-template-columns: 54px 1fr 54px; gap: 8px; }
+    .timeBtn { width: 54px; height: 54px; }
+    #timeValue { font-size: 27px; }
   }
   @media (max-height: 520px) {
     .zoomBtn { width: 48px; height: 48px; font-size: 26px; }
@@ -286,6 +327,8 @@
   <div class="goalCountry" id="goalCountry">France</div>
 </div>
 
+<div id="answerLabel" aria-hidden="true"><img id="answerFlag" alt="" draggable="false"><span id="answerName">France</span></div>
+
 <div id="zoomCtl">
   <button class="zoomBtn" id="zoomIn" type="button" aria-label="Zoom globe in">+</button>
   <div id="zoomLabel">GLOBE<br>ZOOM</div>
@@ -297,7 +340,8 @@
   <div id="flagCard" role="button" aria-label="Mystery flag. Drag it onto its country on the globe, or tap the country.">
     <img id="flagImg" alt="Mystery flag to find on the globe" draggable="false">
     <div id="flagCaption">Find this flag!</div>
-    <div id="flagSub">Drag it onto the globe, or tap its country</div>
+    <div id="flagSub">Drag onto the globe, or tap its country</div>
+    <div id="triesRow" aria-label="5 tries left"><span>Tries</span><span id="triesDots">&#9675;&#9675;&#9675;&#9675;&#9675;</span></div>
   </div>
   <div id="dockActions">
     <button id="hintBtn" type="button">Hint</button>
@@ -312,8 +356,17 @@
     <p class="sub">American Express Stadium &middot; Brighton and Hove Albion</p>
     <div class="steps">
       <div class="step"><span class="n">1</span><span>Look at the mystery flag.</span></div>
-      <div class="step"><span class="n">2</span><span>Drag with one finger to spin the giant globe. Pinch to zoom, drag with two fingers to move around, and tap Reset view to fit the whole globe again. Drag the flag onto its country, or tap the country.</span></div>
-      <div class="step"><span class="n">3</span><span>Right country scores a goal. Stuck? Tap Pass for a new flag. How many can you score in 2 minutes?</span></div>
+      <div class="step"><span class="n">2</span><span>Spin the giant globe with one finger. Pinch to zoom, move with two fingers, and tap Reset view to fit it again. Drag the flag onto its country, or tap the country.</span></div>
+      <div class="step"><span class="n">3</span><span>Right country scores a goal. Tap Pass, or miss 5 times, and the right answer is shown and spoken. How many goals can you score?</span></div>
+    </div>
+    <div class="timeSetting">
+      <div class="timeLabel" id="timeLabel">Game time</div>
+      <div class="timeControls" role="group" aria-labelledby="timeLabel">
+        <button class="timeBtn" id="timeMinus" type="button" aria-label="One minute less">&minus;</button>
+        <div id="timeValue" aria-live="polite">2 minutes</div>
+        <button class="timeBtn" id="timePlus" type="button" aria-label="One minute more">+</button>
+      </div>
+      <div class="timeRange">Choose 1 to 10 minutes</div>
     </div>
     <button class="bigBtn" id="playBtn" type="button">Play</button>
     <p class="credit">Country shapes: Natural Earth (world-atlas). Flags: FlagCDN.</p>
@@ -563,6 +616,9 @@ function initCountries(list) {
     });
     if (typeof mapTexture !== "undefined" && mapTexture) mapTexture.needsUpdate = true;
   }
+  if (typeof revealCountry !== "undefined" && revealCountry && typeof paintRevealHighlight === "function") {
+    paintRevealHighlight();
+  }
 }
 /* Boundary data streams in after first paint; the painted globe shows immediately */
 (function loadCountries() {
@@ -682,6 +738,9 @@ baseMapImage.onload = function () {
       var shape = byId[c.id];
       if (shape) paintCountry(shape, "rgba(255,183,0,0.92)", "#ffffff", 2);
     });
+  }
+  if (typeof revealCountry !== "undefined" && revealCountry && typeof paintRevealHighlight === "function") {
+    paintRevealHighlight();
   }
   if (typeof mapTexture !== "undefined" && mapTexture) mapTexture.needsUpdate = true;
 };
@@ -887,6 +946,7 @@ var STAND_RX = 15.6, STAND_RZ = 11.4, TIERS = 10;
 /* ================= Fans in light blue jerseys ================= */
 var fans = [];
 var fanBody, fanHead, fanArmL, fanArmR;
+var fanFlagMeshes = [], fanFlagPole = null, fanFlagCount = 0, fanFlagKinds = 0;
 (function buildFans() {
   var rows = TIERS, perRow = 96;
   var spots = [];
@@ -929,6 +989,70 @@ var fanBody, fanHead, fanArmL, fanArmR;
     m.frustumCulled = false;
     scene.add(m);
   });
+
+  /* About one fan in five holds up a real world flag on a pole. Flags use
+     the same accurate inlined flag images as the dock, grouped into one
+     instanced mesh per flag (36 different flags) so the crowd stays smooth
+     on iPad. Each flag is drawn whole (never cropped) on its little cloth. */
+  var flagPool = POOL.slice();
+  var seed = 20261228;
+  function seededRnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  for (var fi = flagPool.length - 1; fi > 0; fi--) {
+    var fj = Math.floor(seededRnd() * (fi + 1));
+    var ft = flagPool[fi]; flagPool[fi] = flagPool[fj]; flagPool[fj] = ft;
+  }
+  var flagCodes = flagPool.slice(0, 36).map(function (c) { return c.code; });
+  var holdersByCode = {};
+  flagCodes.forEach(function (code) { holdersByCode[code] = []; });
+  var holderCount = 0;
+  fans.forEach(function (f, i) {
+    f.flagMesh = null; f.flagSlot = -1; f.poleSlot = -1;
+    if ((i * 37 + 11) % 10 < 2) {
+      holdersByCode[flagCodes[holderCount % flagCodes.length]].push(i);
+      f.poleSlot = holderCount;
+      holderCount++;
+    }
+  });
+  fanFlagCount = holderCount;
+  fanFlagKinds = flagCodes.length;
+  var poleGeo = new THREE.CylinderGeometry(0.018, 0.018, 0.98, 6);
+  poleGeo.translate(0, 0.49, 0);
+  fanFlagPole = new THREE.InstancedMesh(poleGeo,
+    stdMat({ color: 0xf4f9fd, roughness: 0.5 }), Math.max(1, holderCount));
+  fanFlagPole.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  fanFlagPole.frustumCulled = false;
+  scene.add(fanFlagPole);
+  var flagGeo = new THREE.PlaneGeometry(0.52, 0.35);
+  flagGeo.translate(0.28, 0.78, 0); /* cloth flies from the top of the pole */
+  flagCodes.forEach(function (code) {
+    var cv = document.createElement("canvas"); cv.width = 160; cv.height = 106;
+    var ctx = cv.getContext("2d");
+    ctx.fillStyle = "#dff2ff"; ctx.fillRect(0, 0, cv.width, cv.height);
+    var tex = new THREE.CanvasTexture(cv);
+    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    var img = new Image();
+    img.onload = function () {
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cv.width, cv.height);
+      var scale = Math.min((cv.width - 8) / img.width, (cv.height - 8) / img.height);
+      var dw = img.width * scale, dh = img.height * scale;
+      ctx.drawImage(img, (cv.width - dw) / 2, (cv.height - dh) / 2, dw, dh);
+      ctx.strokeStyle = "rgba(11,42,74,0.55)"; ctx.lineWidth = 4;
+      ctx.strokeRect(2, 2, cv.width - 4, cv.height - 4);
+      tex.needsUpdate = true;
+    };
+    img.src = window.flagSrc(code);
+    var mesh = new THREE.InstancedMesh(flagGeo,
+      new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide }),
+      Math.max(1, holdersByCode[code].length));
+    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    mesh.frustumCulled = false;
+    scene.add(mesh);
+    fanFlagMeshes.push(mesh);
+    holdersByCode[code].forEach(function (fanIndex, slot) {
+      fans[fanIndex].flagMesh = mesh;
+      fans[fanIndex].flagSlot = slot;
+    });
+  });
 })();
 var cheer = 0, cheerTarget = 0;
 var dummy = new THREE.Object3D();
@@ -950,6 +1074,7 @@ function updateFans(time) {
     for (var s = -1; s <= 1; s += 2) {
       var wave = (!cheer && f.waver) ? Math.max(0, Math.sin(time * 3 + f.phase)) : 0;
       var raise = Math.min(1, cheer * (0.85 + 0.3 * Math.sin(time * 6.4 * f.speed + f.phase)) + wave * 0.75);
+      if (f.flagMesh && s === 1) raise = Math.max(raise, 0.82 + Math.sin(time * 3.2 + f.phase) * 0.08);
       var theta = (2.45 - raise * 2.05) + Math.sin(time * 7 * f.speed + f.phase + s) * 0.13 * cheer;
       tmpV.set(s * 0.21 + s * Math.sin(theta) * 0.2, 0.58 + Math.cos(theta) * 0.2, 0);
       tmpV.applyAxisAngle(Y_AXIS, f.yaw);
@@ -960,7 +1085,20 @@ function updateFans(time) {
       (s < 0 ? fanArmL : fanArmR).setMatrixAt(i, dummy.matrix);
       dummy.quaternion.identity();
     }
+    if (f.flagMesh) {
+      var tilt = -0.06 + Math.sin(time * (cheer > 0.05 ? 7 : 3.2) + f.phase) * (0.07 + cheer * 0.13);
+      tmpV.set(0.34, 0.62, 0).applyAxisAngle(Y_AXIS, f.yaw);
+      dummy.position.set(f.x + tmpV.x, y + tmpV.y, f.z + tmpV.z);
+      tmpE.set(0, f.yaw, tilt, "YXZ");
+      dummy.quaternion.setFromEuler(tmpE);
+      dummy.scale.set(1, 1, 1); dummy.updateMatrix();
+      f.flagMesh.setMatrixAt(f.flagSlot, dummy.matrix);
+      if (fanFlagPole) fanFlagPole.setMatrixAt(f.poleSlot, dummy.matrix);
+      dummy.quaternion.identity();
+    }
   }
+  if (fanFlagPole) fanFlagPole.instanceMatrix.needsUpdate = true;
+  fanFlagMeshes.forEach(function (m) { m.instanceMatrix.needsUpdate = true; });
   fanBody.instanceMatrix.needsUpdate = true;
   fanHead.instanceMatrix.needsUpdate = true;
   fanArmL.instanceMatrix.needsUpdate = true;
@@ -1075,7 +1213,7 @@ function computeFitZoom(w, h) {
   var visW = visH * camera.aspect;
   var diamH = 2 * GLOBE_R / visH; /* globe diameter as a fraction of height at zoom 1 */
   var diamW = 2 * GLOBE_R / visW;
-  var targetH = Math.max(0.36, Math.min(0.60, (h - 285) / h));
+  var targetH = Math.max(0.36, Math.min(0.60, (h - 305) / h));
   var targetW = Math.max(0.55, Math.min(0.86, (w - 104) / w));
   return Math.max(0.45, Math.min(1, targetH / diamH, targetW / diamW));
 }
@@ -1212,6 +1350,60 @@ function wrongSound() {
   osc.start(); osc.stop(audioCtx.currentTime + 0.35);
 }
 
+/* Spoken country name for the Pass / 5-wrong reveal. Uses the device voice
+   (speech synthesis), so it works offline on iPad. Sound Off means silent,
+   exactly like the whistle and crowd sounds. */
+var revealSpeechPending = false, revealSpeechActive = false, revealSpeechUtterance = null;
+function speakCountryName(name) {
+  if (!name) return false;
+  if (!soundOn) { revealSpeechPending = true; return false; }
+  if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+    revealSpeechPending = false;
+    return false;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    var utter = new SpeechSynthesisUtterance(name + ".");
+    utter.lang = "en-US";
+    utter.rate = 0.9;
+    utter.pitch = 1.05;
+    utter.volume = 1;
+    var voices = window.speechSynthesis.getVoices() || [];
+    var voice = null;
+    for (var i = 0; i < voices.length; i++) {
+      if (/^en([-_]|$)/i.test(voices[i].lang || "")) {
+        voice = voices[i];
+        if (/samantha|alex|google us english/i.test(voices[i].name || "")) break;
+      }
+    }
+    if (voice) utter.voice = voice;
+    revealSpeechUtterance = utter;
+    revealSpeechPending = false;
+    revealSpeechActive = true;
+    utter.onend = utter.onerror = function () {
+      if (revealSpeechUtterance === utter) {
+        revealSpeechActive = false;
+        revealSpeechUtterance = null;
+      }
+    };
+    window.speechSynthesis.speak(utter);
+    return true;
+  } catch (e) {
+    revealSpeechPending = false;
+    revealSpeechActive = false;
+    revealSpeechUtterance = null;
+    return false;
+  }
+}
+function cancelCountrySpeech(keepPending) {
+  if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  revealSpeechActive = false;
+  revealSpeechUtterance = null;
+  if (!keepPending) revealSpeechPending = false;
+}
+
 /* ================= Confetti ================= */
 var confettiCanvas = document.getElementById("confetti");
 var confettiCtx = confettiCanvas.getContext("2d");
@@ -1250,12 +1442,18 @@ function updateConfetti() {
 }
 
 /* ================= Game state ================= */
-var GAME_SECONDS = 120;
-var mode = "ready"; /* ready | playing | paused | celebrating | finished */
+var selectedMinutes = 2; /* start-screen setting, 1 to 10 minutes */
+function gameSeconds() { return selectedMinutes * 60; }
+var MAX_WRONG_TRIES = 5;
+var REVEAL_MS = 2600;
+var mode = "ready"; /* ready | playing | paused | celebrating | revealing | finished */
+var pausedFrom = null;
 var deck = [], current = null;
 var goals = 0, attempts = 0, passes = 0, streak = 0, hintsUsed = 0, hintLevel = 0;
+var wrongTries = 0;
+var revealCountry = null, revealTimer = null, revealEndsAt = 0, revealRemainingMs = 0;
 var found = [], foundIds = {}, mapDirty = false;
-var remainingMs = GAME_SECONDS * 1000, endAt = 0, celebrateTimer = null;
+var remainingMs = gameSeconds() * 1000, endAt = 0, celebrateTimer = null;
 var rotY = -(90 + 14) * Math.PI / 180, rotX = 0.32;
 var spinVelY = 0, spinVelX = 0;
 var targetRotY = null, targetRotX = null;
@@ -1263,7 +1461,8 @@ var targetRotY = null, targetRotX = null;
 var els = {};
 ["scoreVal", "streak", "timerVal", "timerPlate", "timerBar", "message", "flagImg", "flagCard",
  "goalBanner", "goalCountry", "startOverlay", "pauseOverlay", "endOverlay", "pauseFlag", "pauseInfo",
- "endLine", "endGoals", "endAttempts", "endPasses", "endAccuracy", "foundList", "foundTitle", "dragFlag", "passBtn"].forEach(function (id) {
+ "endLine", "endGoals", "endAttempts", "endPasses", "endAccuracy", "foundList", "foundTitle", "dragFlag", "passBtn",
+ "hintBtn", "triesRow", "triesDots", "answerLabel", "answerFlag", "answerName"].forEach(function (id) {
   els[id] = document.getElementById(id);
 });
 var messageTimer = null;
@@ -1282,6 +1481,14 @@ function shuffle(arr) {
 }
 function updatePassBtn() {
   els.passBtn.disabled = mode !== "playing";
+  els.hintBtn.disabled = mode !== "playing";
+}
+function updateTries() {
+  var left = Math.max(0, MAX_WRONG_TRIES - wrongTries);
+  var dots = "";
+  for (var i = 0; i < MAX_WRONG_TRIES; i++) dots += i < wrongTries ? "\u25CF" : "\u25CB";
+  els.triesDots.textContent = dots;
+  els.triesRow.setAttribute("aria-label", left + (left === 1 ? " try" : " tries") + " left");
 }
 function nextFlag() {
   if (!deck.length) {
@@ -1292,6 +1499,8 @@ function nextFlag() {
   }
   current = deck.pop();
   hintLevel = 0;
+  wrongTries = 0;
+  updateTries();
   window.setFlagImage(els.flagImg, current.code);
 }
 function updateHud() {
@@ -1304,15 +1513,22 @@ function formatTime(ms) {
 }
 function updateTimerDisplay(ms) {
   els.timerVal.textContent = formatTime(ms);
-  els.timerBar.style.width = Math.max(0, ms / (GAME_SECONDS * 1000) * 100) + "%";
-  els.timerPlate.classList.toggle("low", ms <= 10000 && (mode === "playing" || mode === "celebrating"));
+  els.timerBar.style.width = Math.max(0, ms / (gameSeconds() * 1000) * 100) + "%";
+  els.timerPlate.classList.toggle("low", ms <= 10000 && (mode === "playing" || mode === "celebrating" || mode === "revealing"));
 }
 function resetGame() {
   goals = 0; attempts = 0; passes = 0; streak = 0; hintsUsed = 0;
+  wrongTries = 0; pausedFrom = null;
+  if (celebrateTimer) { clearTimeout(celebrateTimer); celebrateTimer = null; }
+  if (revealTimer) { clearTimeout(revealTimer); revealTimer = null; }
+  revealCountry = null; revealRemainingMs = 0;
+  cancelCountrySpeech(false);
+  els.answerLabel.classList.remove("show");
+  updateTries();
   found = []; foundIds = {}; deck = [];
   clearPins();
   if (mapDirty) { paintBaseMap(); mapTexture.needsUpdate = true; mapDirty = false; }
-  remainingMs = GAME_SECONDS * 1000;
+  remainingMs = gameSeconds() * 1000;
   zoom = fitZoom; zoomRatio = 1; panX = 0; panY = 0; layoutGlobe();
   rotY = -(90 + 14) * Math.PI / 180; rotX = 0.32;
   spinVelY = 0; spinVelX = 0; targetRotY = null;
@@ -1334,8 +1550,15 @@ function startGame() {
   whistle(1);
 }
 function pauseGame() {
-  if (mode !== "playing" && mode !== "celebrating") return;
-  if (mode === "celebrating") { clearTimeout(celebrateTimer); nextFlag(); }
+  if (mode !== "playing" && mode !== "celebrating" && mode !== "revealing") return;
+  pausedFrom = mode;
+  if (mode === "celebrating") { clearTimeout(celebrateTimer); nextFlag(); pausedFrom = "playing"; }
+  if (mode === "revealing") {
+    /* Freeze the reveal where it is; resume picks it up with time left. */
+    if (revealTimer) { clearTimeout(revealTimer); revealTimer = null; }
+    revealRemainingMs = Math.max(0, revealEndsAt - performance.now());
+    if (revealSpeechActive) { cancelCountrySpeech(true); revealSpeechPending = true; }
+  }
   remainingMs = Math.max(0, endAt - performance.now());
   mode = "paused";
   updatePassBtn();
@@ -1348,13 +1571,27 @@ function pauseGame() {
 function resumeGame() {
   if (mode !== "paused") return;
   ensureAudio();
-  mode = "playing";
+  var backToReveal = pausedFrom === "revealing" && revealCountry;
+  pausedFrom = null;
+  mode = backToReveal ? "revealing" : "playing";
   updatePassBtn();
   endAt = performance.now() + remainingMs;
   els.pauseOverlay.hidden = true;
-  showMessage("Back in the game!");
+  if (backToReveal) {
+    startRevealTimer(revealRemainingMs);
+    if (revealSpeechPending) speakCountryName(revealCountry.name);
+    updateAnswerLabel();
+    showMessage("The right answer is " + revealCountry.name + ".", true);
+  } else {
+    showMessage("Back in the game!");
+  }
 }
 function finishGame() {
+  if (revealTimer) { clearTimeout(revealTimer); revealTimer = null; }
+  if (celebrateTimer) { clearTimeout(celebrateTimer); celebrateTimer = null; }
+  cancelCountrySpeech(false);
+  els.answerLabel.classList.remove("show");
+  pausedFrom = null;
   mode = "finished";
   updatePassBtn();
   remainingMs = 0;
@@ -1426,6 +1663,8 @@ function placeAt(lon, lat) {
     return "goal";
   }
   streak = 0; updateHud();
+  wrongTries++;
+  updateTries();
   paintCountry(hit, "rgba(239,68,68,0.85)", "#ffffff", 1.8); mapDirty = true;
   mapTexture.needsUpdate = true;
   setTimeout(function () {
@@ -1433,19 +1672,114 @@ function placeAt(lon, lat) {
     else paintCountry(hit, landColor(hit), "rgba(13,58,96,0.75)", 1.2);
     mapTexture.needsUpdate = true;
   }, 700);
-  showMessage("Not quite. That is " + hit.display + ". Try again, you can do it!");
+  if (wrongTries >= MAX_WRONG_TRIES) {
+    shakeFlag();
+    revealAnswer("wrong", hit);
+    return "reveal";
+  }
+  var triesLeft = MAX_WRONG_TRIES - wrongTries;
+  showMessage("Not quite. That is " + hit.display + ". " + triesLeft + (triesLeft === 1 ? " try" : " tries") + " left, you can do it!");
   wrongSound();
   shakeFlag();
   return "wrong";
 }
-/* Pass: skip a flag you cannot find. No goal, no try counted, clock keeps running. */
+/* Reveal the right answer: spin the globe to the country, highlight it,
+   put its name above it, say the name out loud, pause, then next flag.
+   Triggered by Pass or by 5 wrong tries on the same flag. No goal either
+   way; Pass still counts as a pass. The clock keeps running, and if it
+   reaches zero during the reveal the game ends at full time instead. */
+function paintRevealHighlight() {
+  if (!revealCountry) return;
+  var shape = byId[revealCountry.id];
+  if (!shape) return;
+  paintCountry(shape, "rgba(255,213,0,0.97)", "#7c2d12", 6);
+  paintCountry(shape, "rgba(255,213,0,0.97)", "#ffffff", 2.5);
+  mapDirty = true;
+  if (typeof mapTexture !== "undefined" && mapTexture) mapTexture.needsUpdate = true;
+}
+function clearRevealHighlight() {
+  if (!revealCountry) return;
+  var shape = byId[revealCountry.id];
+  if (!shape) return;
+  if (foundIds[revealCountry.id]) paintCountry(shape, "rgba(255,183,0,0.92)", "#ffffff", 2);
+  else paintCountry(shape, landColor(shape), "rgba(13,58,96,0.75)", 1.2);
+  if (typeof mapTexture !== "undefined" && mapTexture) mapTexture.needsUpdate = true;
+}
+function updateAnswerLabel() {
+  if (!revealCountry || (mode !== "revealing" && pausedFrom !== "revealing")) {
+    els.answerLabel.classList.remove("show");
+    return;
+  }
+  var local = latLonToLocal(revealCountry.lat, revealCountry.lon, GLOBE_R * 1.02);
+  spinGroup.updateWorldMatrix(true, false);
+  var world = spinGroup.localToWorld(local.clone());
+  var facing = world.clone().sub(globeAssembly.position).normalize()
+    .dot(camera.position.clone().sub(globeAssembly.position).normalize());
+  if (facing < 0.18) { els.answerLabel.classList.remove("show"); return; }
+  var projected = world.project(camera);
+  var x = (projected.x + 1) / 2 * window.innerWidth;
+  var y = (1 - projected.y) / 2 * window.innerHeight;
+  x = Math.max(86, Math.min(window.innerWidth - 86, x));
+  y = Math.max(92, Math.min(window.innerHeight - 30, y));
+  els.answerLabel.style.left = x + "px";
+  els.answerLabel.style.top = y + "px";
+  els.answerLabel.classList.add("show");
+}
+function startRevealTimer(ms) {
+  if (revealTimer) clearTimeout(revealTimer);
+  revealRemainingMs = Math.max(0, ms);
+  revealEndsAt = performance.now() + revealRemainingMs;
+  revealTimer = setTimeout(finishReveal, revealRemainingMs);
+}
+function revealAnswer(reason, wrongHit) {
+  if (mode !== "playing" || !current) return false;
+  ensureAudio();
+  revealCountry = current;
+  mode = "revealing";
+  updatePassBtn();
+  spinVelY = 0; spinVelX = 0;
+  /* Whole globe in view, then spin the answer to the front and centre. */
+  zoom = fitZoom; zoomRatio = 1; panX = 0; panY = 0; layoutGlobe();
+  targetRotY = -(90 + revealCountry.lon) * Math.PI / 180;
+  while (targetRotY - rotY > Math.PI) targetRotY -= Math.PI * 2;
+  while (targetRotY - rotY < -Math.PI) targetRotY += Math.PI * 2;
+  targetRotX = Math.max(-1.0, Math.min(1.0, revealCountry.lat * Math.PI / 180 * 0.92));
+  paintRevealHighlight();
+  els.answerName.textContent = revealCountry.name;
+  els.answerFlag.src = window.flagSrc(revealCountry.code);
+  updateAnswerLabel();
+  if (reason === "pass") {
+    showMessage("Passed. The right answer is " + revealCountry.name + ".", true);
+  } else if (wrongHit) {
+    showMessage("That was " + wrongHit.display + ". The right answer is " + revealCountry.name + ".", true);
+  } else {
+    showMessage("The right answer is " + revealCountry.name + ".", true);
+  }
+  revealSpeechPending = true;
+  speakCountryName(revealCountry.name);
+  startRevealTimer(REVEAL_MS);
+  return true;
+}
+function finishReveal() {
+  revealTimer = null;
+  if (mode !== "revealing") return;
+  if (remainingMs <= 0 || endAt - performance.now() <= 0) { finishGame(); return; }
+  cancelCountrySpeech(false);
+  clearRevealHighlight();
+  els.answerLabel.classList.remove("show");
+  revealCountry = null;
+  revealRemainingMs = 0;
+  mode = "playing";
+  updatePassBtn();
+  nextFlag();
+  showMessage("New flag! Where does this one belong?");
+}
+/* Pass: show the right answer, then a new flag. No goal, clock keeps running. */
 function passFlag() {
   if (mode !== "playing" || !current) return;
   ensureAudio();
-  var skipped = current;
   passes++;
-  nextFlag();
-  showMessage("Passed. That was " + skipped.name + ". New flag, you have got this!");
+  revealAnswer("pass");
 }
 function shakeFlag() {
   els.flagCard.classList.remove("shake");
@@ -1474,6 +1808,27 @@ document.getElementById("hintBtn").addEventListener("click", function () {
   }
 });
 
+/* Game-time setting: big tap buttons, 1 to 10 minutes. The chosen time
+   sets the match clock for Play, Restart, and Play Again. */
+var timeMinusBtn = document.getElementById("timeMinus");
+var timePlusBtn = document.getElementById("timePlus");
+var timeValueEl = document.getElementById("timeValue");
+function setSelectedMinutes(minutes) {
+  var requested = Math.round(minutes);
+  if (!isFinite(requested)) requested = 2;
+  selectedMinutes = Math.max(1, Math.min(10, requested));
+  timeValueEl.textContent = selectedMinutes + (selectedMinutes === 1 ? " minute" : " minutes");
+  timeMinusBtn.disabled = selectedMinutes <= 1;
+  timePlusBtn.disabled = selectedMinutes >= 10;
+  if (mode === "ready") {
+    remainingMs = gameSeconds() * 1000;
+    updateTimerDisplay(remainingMs);
+  }
+}
+timeMinusBtn.addEventListener("click", function () { ensureAudio(); setSelectedMinutes(selectedMinutes - 1); });
+timePlusBtn.addEventListener("click", function () { ensureAudio(); setSelectedMinutes(selectedMinutes + 1); });
+setSelectedMinutes(selectedMinutes);
+
 /* Buttons */
 els.passBtn.addEventListener("click", passFlag);
 document.getElementById("playBtn").addEventListener("click", startGame);
@@ -1488,7 +1843,16 @@ soundBtn.addEventListener("click", function () {
   soundOn = !soundOn;
   soundBtn.textContent = soundOn ? "Sound On" : "Sound Off";
   soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
-  if (soundOn) { ensureAudio(); whistle(1); }
+  if (!soundOn) {
+    if (revealSpeechActive) { cancelCountrySpeech(true); revealSpeechPending = true; }
+  } else {
+    ensureAudio();
+    if (mode === "revealing" && revealCountry && revealSpeechPending) {
+      speakCountryName(revealCountry.name);
+    } else {
+      whistle(1);
+    }
+  }
 });
 /* Zoom between fit-to-screen and the cap. With a focus point (pinch centre
    or mouse cursor) the globe grows around that point, so the country under
@@ -1544,6 +1908,7 @@ var pointers = new Map();
 var downInfo = null, lastPinch = null;
 container.addEventListener("pointerdown", function (e) {
   e.preventDefault();
+  if (mode === "revealing") return; /* watch the answer; no accidental taps or drags */
   ensureAudio();
   try { container.setPointerCapture(e.pointerId); } catch (err) {}
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -1626,6 +1991,7 @@ container.addEventListener("pointercancel", function (e) {
 });
 container.addEventListener("wheel", function (e) {
   e.preventDefault();
+  if (mode === "revealing") return;
   setZoom(zoom * Math.exp(-e.deltaY * 0.0016), e.clientX, e.clientY);
 }, { passive: false });
 /* Safari still tries its own page pinch-zoom on iPad despite the viewport
@@ -1732,6 +2098,7 @@ function frame() {
     }
     spinGroup.rotation.y = rotY;
     spinGroup.rotation.x = rotX;
+    if (mode === "revealing") updateAnswerLabel();
     if (pins.length) updatePins(now); /* celebration pop shrinking to pin size */
 
     /* Crowd cheer easing */
@@ -1740,11 +2107,10 @@ function frame() {
     if (!softwareGL || frameCount % 4 === 0) updateFans(now / 1000);
     updateConfetti();
 
-    /* Timer */
-    if (mode === "playing" || mode === "celebrating") {
+    /* Timer (keeps running during the answer reveal; zero means full time) */
+    if (mode === "playing" || mode === "celebrating" || mode === "revealing") {
       remainingMs = endAt - now;
       if (remainingMs <= 0) {
-        if (celebrateTimer) clearTimeout(celebrateTimer);
         finishGame();
       } else {
         updateTimerDisplay(remainingMs);
@@ -1766,9 +2132,14 @@ window.FlagsInAmex = {
     return { mode: mode, goals: goals, attempts: attempts, passes: passes, current: current && current.name,
              remainingMs: Math.round(remainingMs), cheer: cheer, zoom: zoom, fitZoom: fitZoom,
              zoomRatio: zoomRatio, panX: panX, panY: panY, fans: fans.length,
+             selectedMinutes: selectedMinutes, gameSeconds: gameSeconds(),
+             wrongTries: wrongTries, triesLeft: Math.max(0, MAX_WRONG_TRIES - wrongTries),
+             revealCountry: revealCountry && revealCountry.name,
+             fanFlags: fanFlagCount, fanFlagKinds: fanFlagKinds,
              pins: pins.length, pinWidth: pins.length ? pins[pins.length - 1].sprite.scale.x : 0 };
   },
   start: startGame, pause: pauseGame, resume: resumeGame, pass: passFlag, finish: finishGame,
+  setMinutes: setSelectedMinutes,
   placeAt: placeAt, countryAt: countryAt, setZoom: setZoom, resetView: resetView,
   currentCountry: function () { return current; }
 };
@@ -1783,7 +2154,7 @@ window.SoccerFlagGame = window.FlagsInAmex;
    still plays online exactly as before. */
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener("load", function () {
-    var swPath = /(^|\.)github\.io$/.test(location.hostname) ? "sw.js" : "data:application/javascript;base64,LyogRmxhZ3MgaW4gQW1FeCBzZXJ2aWNlIHdvcmtlcjogb2ZmbGluZSBwbGF5IGFmdGVyIHRoZSBmaXJzdCBsb2FkLgogKgogKiBPbiBHaXRIdWIgUGFnZXMgdGhpcyBmaWxlIG11c3QgbGl2ZSBhdCB0aGUgUkVQTyBST09UIGFzIHN3LmpzIChuZXh0IHRvCiAqIGluZGV4Lmh0bWwpIHNvIGl0cyBzY29wZSBjb3ZlcnMgdGhlIHdob2xlIC9hbWV4ZmxhZ3MvIHNpdGUuIFRoZSBnYW1lCiAqIHJlZ2lzdGVycyAic3cuanMiIG9uIGdpdGh1Yi5pbyBhbmQgImFzc2V0cy9zdy5qcyIgZWxzZXdoZXJlLgogKgogKiBVcGRhdGUgc2FmZXR5OiBidW1wIENBQ0hFX1ZFUlNJT04gb24gZXZlcnkgcmVsZWFzZS4gTmF2aWdhdGlvbnMgYXJlCiAqIG5ldHdvcmstZmlyc3QsIHNvIGEgbmV3IHZlcnNpb24gaXMgcGlja2VkIHVwIGFzIHNvb24gYXMgdGhlIHBsYXllciBpcwogKiBvbmxpbmU7IHRoZSBjYWNoZSBpcyBvbmx5IHRoZSBvZmZsaW5lIGZhbGxiYWNrLiBPbGQgY2FjaGVzIGFyZSBkZWxldGVkCiAqIG9uIGFjdGl2YXRlLCBzbyBub2JvZHkgc3RheXMgc3R1Y2sgb24gYW4gb2xkIHZlcnNpb24uCiAqLwp2YXIgQ0FDSEVfVkVSU0lPTiA9ICJhbWV4LWZsYWdzLXYxLjMuMSI7CgovKiBQYXRocyBhcmUgcmVzb2x2ZWQgYWdhaW5zdCB0aGUgc2VydmljZSB3b3JrZXIncyBvd24gbG9jYXRpb24sIGFuZCBib3RoCiAgIGxheW91dHMgYXJlIGxpc3RlZCAocm9vdCBzdy5qcyBhbmQgYXNzZXRzL3N3LmpzKS4gRWFjaCBmaWxlIGlzIGNhY2hlZAogICBpbmRpdmlkdWFsbHksIHNvIGEgbWlzc2luZyBvcHRpb25hbCBmaWxlIG5ldmVyIGJsb2NrcyBpbnN0YWxsYXRpb24uICovCnZhciBTSEVMTCA9IFsKICAiLi8iLAogICIuL2luZGV4Lmh0bWwiLAogICIuLi9pbmRleC5odG1sIiwKICAiLi9hc3NldHMvdGhyZWUubWluLmpzIiwKICAiLi90aHJlZS5taW4uanMiLAogICIuL2Fzc2V0cy93b3JsZC5qcyIsCiAgIi4vd29ybGQuanMiLAogICIuL2Fzc2V0cy93b3JsZC1tYXAucG5nIiwKICAiLi93b3JsZC1tYXAucG5nIiwKICAiLi9hc3NldHMvbWFuaWZlc3Qud2VibWFuaWZlc3QiLAogICIuL21hbmlmZXN0LndlYm1hbmlmZXN0IiwKICAiLi9hc3NldHMvaWNvbnMvaWNvbi0xOTIucG5nIiwKICAiLi9pY29ucy9pY29uLTE5Mi5wbmciLAogICIuL2Fzc2V0cy9pY29ucy9pY29uLTUxMi5wbmciLAogICIuL2ljb25zL2ljb24tNTEyLnBuZyIsCiAgIi4vYXNzZXRzL2ljb25zL2ljb24tbWFza2FibGUtNTEyLnBuZyIsCiAgIi4vaWNvbnMvaWNvbi1tYXNrYWJsZS01MTIucG5nIiwKICAiLi9hc3NldHMvaWNvbnMvYXBwbGUtdG91Y2gtaWNvbi5wbmciLAogICIuL2ljb25zL2FwcGxlLXRvdWNoLWljb24ucG5nIiwKICAiLi9hc3NldHMvaWNvbnMvZmF2aWNvbi0zMi5wbmciLAogICIuL2ljb25zL2Zhdmljb24tMzIucG5nIgpdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEVfVkVSU0lPTikudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKFNIRUxMLm1hcChmdW5jdGlvbiAodXJsKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlLmFkZCh1cmwpLmNhdGNoKGZ1bmN0aW9uICgpIHsgLyogb3B0aW9uYWwgaW4gdGhpcyBsYXlvdXQgKi8gfSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGtleSkgewogICAgICAgIHJldHVybiBrZXkgPT09IENBQ0hFX1ZFUlNJT04gPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrZXkpOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciByZXEgPSBldmVudC5yZXF1ZXN0OwogIGlmIChyZXEubWV0aG9kICE9PSAiR0VUIikgcmV0dXJuOwogIHZhciB1cmwgPSBuZXcgVVJMKHJlcS51cmwpOwogIGlmICh1cmwub3JpZ2luICE9PSBzZWxmLmxvY2F0aW9uLm9yaWdpbikgcmV0dXJuOwoKICBpZiAocmVxLm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIC8qIE5ldHdvcmstZmlyc3QgZm9yIHRoZSBwYWdlIGl0c2VsZjogbmV3IHJlbGVhc2VzIGxhbmQgaW1tZWRpYXRlbHkKICAgICAgIHdoZW4gb25saW5lLCBhbmQgdGhlIGNhY2hlZCBzaGVsbCBzZXJ2ZXMgb2ZmbGluZSBwbGF5LiAqLwogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRV9WRVJTSU9OKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoIi4vaW5kZXguaHRtbCIsIGNvcHkpOyB9KTsKICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaCgiLi9pbmRleC5odG1sIiwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkKICAgICAgICAgIC50aGVuKGZ1bmN0aW9uIChoaXQpIHsgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goIi4uL2luZGV4Lmh0bWwiLCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KTsgfSkKICAgICAgICAgIC50aGVuKGZ1bmN0aW9uIChoaXQpIHsgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goIi4vIiwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSk7IH0pOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CgogIC8qIFN0YWxlLXdoaWxlLXJldmFsaWRhdGUgZm9yIGdhbWUgYXNzZXRzIChzY3JpcHRzLCBtYXAsIGljb25zKS4gKi8KICBldmVudC5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChyZXEsIHsgaWdub3JlU2VhcmNoOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICB2YXIgbmV0d29yayA9IGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgaWYgKHJlcyAmJiByZXMub2spIHsKICAgICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRV9WRVJTSU9OKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQocmVxLCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGhpdDsgfSk7CiAgICAgIHJldHVybiBoaXQgfHwgbmV0d29yazsKICAgIH0pCiAgKTsKfSk7Cg==";
+    var swPath = /(^|\.)github\.io$/.test(location.hostname) ? "sw.js" : "data:application/javascript;base64,LyogRmxhZ3MgaW4gQW1FeCBzZXJ2aWNlIHdvcmtlcjogb2ZmbGluZSBwbGF5IGFmdGVyIHRoZSBmaXJzdCBsb2FkLgogKgogKiBPbiBHaXRIdWIgUGFnZXMgdGhpcyBmaWxlIG11c3QgbGl2ZSBhdCB0aGUgUkVQTyBST09UIGFzIHN3LmpzIChuZXh0IHRvCiAqIGluZGV4Lmh0bWwpIHNvIGl0cyBzY29wZSBjb3ZlcnMgdGhlIHdob2xlIC9hbWV4ZmxhZ3MvIHNpdGUuIFRoZSBnYW1lCiAqIHJlZ2lzdGVycyAic3cuanMiIG9uIGdpdGh1Yi5pbyBhbmQgImFzc2V0cy9zdy5qcyIgZWxzZXdoZXJlLgogKgogKiBVcGRhdGUgc2FmZXR5OiBidW1wIENBQ0hFX1ZFUlNJT04gb24gZXZlcnkgcmVsZWFzZS4gTmF2aWdhdGlvbnMgYXJlCiAqIG5ldHdvcmstZmlyc3QsIHNvIGEgbmV3IHZlcnNpb24gaXMgcGlja2VkIHVwIGFzIHNvb24gYXMgdGhlIHBsYXllciBpcwogKiBvbmxpbmU7IHRoZSBjYWNoZSBpcyBvbmx5IHRoZSBvZmZsaW5lIGZhbGxiYWNrLiBPbGQgY2FjaGVzIGFyZSBkZWxldGVkCiAqIG9uIGFjdGl2YXRlLCBzbyBub2JvZHkgc3RheXMgc3R1Y2sgb24gYW4gb2xkIHZlcnNpb24uCiAqLwp2YXIgQ0FDSEVfVkVSU0lPTiA9ICJhbWV4LWZsYWdzLXYxLjQuMCI7CgovKiBQYXRocyBhcmUgcmVzb2x2ZWQgYWdhaW5zdCB0aGUgc2VydmljZSB3b3JrZXIncyBvd24gbG9jYXRpb24sIGFuZCBib3RoCiAgIGxheW91dHMgYXJlIGxpc3RlZCAocm9vdCBzdy5qcyBhbmQgYXNzZXRzL3N3LmpzKS4gRWFjaCBmaWxlIGlzIGNhY2hlZAogICBpbmRpdmlkdWFsbHksIHNvIGEgbWlzc2luZyBvcHRpb25hbCBmaWxlIG5ldmVyIGJsb2NrcyBpbnN0YWxsYXRpb24uICovCnZhciBTSEVMTCA9IFsKICAiLi8iLAogICIuL2luZGV4Lmh0bWwiLAogICIuLi9pbmRleC5odG1sIiwKICAiLi9hc3NldHMvdGhyZWUubWluLmpzIiwKICAiLi90aHJlZS5taW4uanMiLAogICIuL2Fzc2V0cy93b3JsZC5qcyIsCiAgIi4vd29ybGQuanMiLAogICIuL2Fzc2V0cy93b3JsZC1tYXAucG5nIiwKICAiLi93b3JsZC1tYXAucG5nIiwKICAiLi9hc3NldHMvbWFuaWZlc3Qud2VibWFuaWZlc3QiLAogICIuL21hbmlmZXN0LndlYm1hbmlmZXN0IiwKICAiLi9hc3NldHMvaWNvbnMvaWNvbi0xOTIucG5nIiwKICAiLi9pY29ucy9pY29uLTE5Mi5wbmciLAogICIuL2Fzc2V0cy9pY29ucy9pY29uLTUxMi5wbmciLAogICIuL2ljb25zL2ljb24tNTEyLnBuZyIsCiAgIi4vYXNzZXRzL2ljb25zL2ljb24tbWFza2FibGUtNTEyLnBuZyIsCiAgIi4vaWNvbnMvaWNvbi1tYXNrYWJsZS01MTIucG5nIiwKICAiLi9hc3NldHMvaWNvbnMvYXBwbGUtdG91Y2gtaWNvbi5wbmciLAogICIuL2ljb25zL2FwcGxlLXRvdWNoLWljb24ucG5nIiwKICAiLi9hc3NldHMvaWNvbnMvZmF2aWNvbi0zMi5wbmciLAogICIuL2ljb25zL2Zhdmljb24tMzIucG5nIgpdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEVfVkVSU0lPTikudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKFNIRUxMLm1hcChmdW5jdGlvbiAodXJsKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlLmFkZCh1cmwpLmNhdGNoKGZ1bmN0aW9uICgpIHsgLyogb3B0aW9uYWwgaW4gdGhpcyBsYXlvdXQgKi8gfSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGtleSkgewogICAgICAgIHJldHVybiBrZXkgPT09IENBQ0hFX1ZFUlNJT04gPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrZXkpOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciByZXEgPSBldmVudC5yZXF1ZXN0OwogIGlmIChyZXEubWV0aG9kICE9PSAiR0VUIikgcmV0dXJuOwogIHZhciB1cmwgPSBuZXcgVVJMKHJlcS51cmwpOwogIGlmICh1cmwub3JpZ2luICE9PSBzZWxmLmxvY2F0aW9uLm9yaWdpbikgcmV0dXJuOwoKICBpZiAocmVxLm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIC8qIE5ldHdvcmstZmlyc3QgZm9yIHRoZSBwYWdlIGl0c2VsZjogbmV3IHJlbGVhc2VzIGxhbmQgaW1tZWRpYXRlbHkKICAgICAgIHdoZW4gb25saW5lLCBhbmQgdGhlIGNhY2hlZCBzaGVsbCBzZXJ2ZXMgb2ZmbGluZSBwbGF5LiAqLwogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRV9WRVJTSU9OKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoIi4vaW5kZXguaHRtbCIsIGNvcHkpOyB9KTsKICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaCgiLi9pbmRleC5odG1sIiwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkKICAgICAgICAgIC50aGVuKGZ1bmN0aW9uIChoaXQpIHsgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goIi4uL2luZGV4Lmh0bWwiLCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KTsgfSkKICAgICAgICAgIC50aGVuKGZ1bmN0aW9uIChoaXQpIHsgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goIi4vIiwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSk7IH0pOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CgogIC8qIFN0YWxlLXdoaWxlLXJldmFsaWRhdGUgZm9yIGdhbWUgYXNzZXRzIChzY3JpcHRzLCBtYXAsIGljb25zKS4gKi8KICBldmVudC5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChyZXEsIHsgaWdub3JlU2VhcmNoOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICB2YXIgbmV0d29yayA9IGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgaWYgKHJlcyAmJiByZXMub2spIHsKICAgICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRV9WRVJTSU9OKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQocmVxLCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGhpdDsgfSk7CiAgICAgIHJldHVybiBoaXQgfHwgbmV0d29yazsKICAgIH0pCiAgKTsKfSk7Cg==";
     navigator.serviceWorker.register(swPath).then(function (reg) {
       if (reg.update) reg.update().catch(function () {});
     }).catch(function () { /* offline is a bonus, never a blocker */ });

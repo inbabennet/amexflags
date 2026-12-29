@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.4.0 - 2026-12-28
+
+- Game time setting on the start screen, 1 to 10 minutes, default 2.
+- Fans hold up different world flags in the stands.
+- Pass or 5 wrong tries reveals the answer: globe spins to the country, highlights it, shows its name above it, speaks the name aloud when sound is on, then moves to the next flag or ends at full time.
+
 ## v1.3.1 - 2026-12-28
 
 - Renamed Flags in Amex to Flags in AmEx, capital E, everywhere players see it.
