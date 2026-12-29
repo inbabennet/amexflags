@@ -1,0 +1,21 @@
+# Operating system
+.DS_Store
+Thumbs.db
+
+# JavaScript dependencies and build output
+node_modules/
+dist/
+build/
+.cache/
+
+# Android
+local.properties
+worldflags/android/android/.gradle/
+worldflags/android/android/app/build/
+worldflags/android/android/capacitor-cordova-android-plugins/build/
+
+# iOS
+worldflags/ios/ios/build/
+DerivedData/
+*.xcuserdata
+*.xcuserdatad

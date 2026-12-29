@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">GeoGoal Academy</string>
+    <string name="title_activity_main">GeoGoal Academy</string>
+    <string name="package_name">academy.geogoal.app</string>
+    <string name="custom_url_scheme">academy.geogoal.app</string>
+</resources>

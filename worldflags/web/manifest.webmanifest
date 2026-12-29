@@ -1,0 +1,18 @@
+{
+  "name": "GeoGoal Academy",
+  "short_name": "GeoGoal",
+  "description": "Flag, capital, continent, and landmark geography practice for elementary students.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#d8efff",
+  "theme_color": "#123f73",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

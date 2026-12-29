@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.5.0 - 2026-12-28
+
+- Added a separate, trademark-free GeoGoal Academy education edition.
+- Added a PWA web prototype for flags, capitals, continents, and landmarks.
+- Added iOS and Android Capacitor wrapper shells.
+- Added starter Roblox data, server, and client scripts.
+- Added architecture, product-design, agent, test, and platform documentation.
+- Preserved the existing AmEx game unchanged at the repository root.
+
 ## v1.4.0 - 2026-12-28
 
 - Game time setting on the start screen, 1 to 10 minutes, default 2.
