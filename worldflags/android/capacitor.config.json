@@ -1,6 +1,0 @@
-{
-  "appId": "academy.geogoal.app",
-  "appName": "GeoGoal Academy",
-  "webDir": "../web",
-  "bundledWebRuntime": false
-}

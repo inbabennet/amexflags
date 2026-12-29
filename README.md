@@ -1,22 +1,12 @@
-# Amex Flags
+# Flag Goal Adventure
 
-A soccer flag matching game set at the American Express Stadium, home of Brighton and Hove Albion.
-
-## Separate education edition
-
-The original game remains at the repository root. The new trademark-free
-elementary geography edition, **GeoGoal Academy**, is in
-[`worldflags/`](/Users/abinathabbennet/workspace/amexflags/worldflags/).
-It includes separate web, iOS, Android, and Roblox launch folders.
+A soccer flag matching game set in an original world stadium.
 
 Coding agents—including Muse—should follow [WORKFLOW.md](WORKFLOW.md) and
 [AGENTS.md](AGENTS.md). The approval and test process stays the same regardless
 of which tool writes the code.
 
-The trademark-free education edition and its architecture are documented in
-[`worldflags/ARCHITECTURE.md`](/Users/abinathabbennet/workspace/amexflags/worldflags/ARCHITECTURE.md).
-
-A flag is shown. Place it on the correct country on the 3D globe in the middle of the stadium to score a goal. You have 2 minutes. At full time, the game counts how many you got correct. Fans in light blue jerseys cheer when a flag lands in the right spot.
+A flag is shown. Place it on the correct country on the 3D globe in the middle of the stadium to score a goal. Choose 1 to 10 minutes for each match. At full time, the game counts how many you got correct. Fans in light blue jerseys cheer when a flag lands in the right spot.
 
 ## How to play
 

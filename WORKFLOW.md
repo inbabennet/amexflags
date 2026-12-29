@@ -34,6 +34,15 @@ understand why choices were made. It does not replace the approval loop above.
 
 ### 2026-12-28
 
+- Kid's original prompt: "A soccer game where I match flags to countries to
+  score goals. Build it in American Express stadium (Brighton and hove Albion
+  stadium)with a 3D humongous globe in the middle of the stadium. First, show a
+  flag to me, then I will put that flag on the correct country for one goal. I
+  Will get 5 minutes to do it. Once the time is up we will count how many I got
+  correct. In the background inside of the stadium, put a lot of fans in light
+  blue jerseys cheering when I get a flag in the right spot."
+- Later approved change: "Time setting 1 to 10 minutes" was implemented with a
+  default of 2 minutes in v1.4.0.
 - User: "This is a game my kid built.. I want to explore all ways to monetize it."
 - User: "what about roblocks? Can we do a free edition and then a premium edition with no ads? Come up with a plan on what platforms , how much money is needed etc."
 - User: "ios and android apps?"
@@ -63,13 +72,19 @@ understand why choices were made. It does not replace the approval loop above.
 - User: "I installed all 3 for roblox, android and xcode"
 - User: "Remember to save all of my son's original prompts in the workflow
   document as history with dates"
+- User: "why did we change the UX for the flag adventure.. I want the ux as the
+  original files , except the trademark related stuff.. like amex, brighton etc.
+  don't build the rest, like capitals landmarks etc. I want it to be fully his
+  idea."
 
 ### Decision record
 
 - Keep the original AmEx game unchanged at the repository root.
-- Build a separate trademark-free product named "GeoGoal Academy".
-- Add flags, capitals, continents, and landmarks for elementary geography.
-- Keep web/PWA, iOS, Android, and Roblox as isolated platform implementations.
+- Restore and preserve the original flag-adventure UX.
+- Replace only trademarks and identifiable commercial/club references when
+ a future trademark-free edition is explicitly approved.
+- Do not add separate capitals, continents, landmarks, iOS, Android, or Roblox
+ implementations unless a future approved change explicitly requests them.
 - Keep the workflow approval loop unchanged.
 - Make every coding agent follow `AGENTS.md` and `WORKFLOW.md`.
 - Keep the first editions ad-free and tracker-free.

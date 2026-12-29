@@ -1,8 +1,0 @@
-{
-  "name": "geogoal-academy",
-  "private": true,
-  "scripts": {
-    "serve": "npx serve web",
-    "test": "node test.js"
-  }
-}

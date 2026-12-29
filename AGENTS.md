@@ -21,14 +21,12 @@ Do not read or build ideas that are still in `NEW IDEAS`.
 
 ## Repository layout
 
-- The existing AmEx game remains unchanged at the repository root.
-- [worldflags/](worldflags/) is an independent, trademark-free education edition.
-- Do not copy trademarks or real-club branding into `worldflags/`.
-- Keep platform directories isolated:
-  - `worldflags/web/`
-  - `worldflags/ios/`
-  - `worldflags/android/`
-  - `worldflags/roblox/`
+- The original flag-adventure game remains at the repository root and keeps
+  its existing UX.
+- Do not create separate geography editions or platform wrappers unless an
+  approved `READY TO BUILD` change explicitly requests them.
+- Preserve the original flag-adventure UX, controls, globe, scoring, crowd,
+  timers, hints, and pass behavior.
 
 ## Implementation rules
 
@@ -37,8 +35,8 @@ Do not read or build ideas that are still in `NEW IDEAS`.
 - Prefer small, complete versions.
 - Keep child-facing experiences free of accounts, tracking, chat, location
   collection, and direct purchases.
-- Keep the optional supporter model cosmetic or convenience-only. Never sell
-  answers or stronger scoring.
+- Do not add capitals, continents, landmarks, or other learning modes unless
+  the parent approves a separate change.
 - Do not add dependencies or build platforms unless the approved task requires
   them.
 - Do not install or publish to app stores, Roblox, or other platforms without

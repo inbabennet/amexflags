@@ -1,6 +1,6 @@
 {
   "background_color": "#063a75",
-  "description": "Match flags to countries on a giant globe in the American Express Stadium. Score as many goals as you can in 2 minutes.",
+  "description": "Match flags to countries on a giant globe in a world stadium. Score as many goals as you can.",
   "display": "standalone",
   "icons": [
     {
@@ -17,10 +17,10 @@
     }
   ],
   "lang": "en",
-  "name": "Flags in AmEx",
+  "name": "Flag Goal Adventure",
   "orientation": "any",
   "scope": "../",
-  "short_name": "Flags in AmEx",
+  "short_name": "Flag Goal",
   "start_url": "../index.html",
   "theme_color": "#0057b8"
 }

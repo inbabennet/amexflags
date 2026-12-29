@@ -1,19 +1,20 @@
 # Changelog
 
+## v1.5.2 - 2026-12-28
+
+- Restored the original flag-adventure UX and removed the separate education,
+  mobile, and Roblox editions.
+- Replaced player-facing AmEx, Brighton, and Hove Albion references with
+  original world-stadium wording.
+- Restored the approved default match length of 2 minutes while keeping the
+  configurable 1-to-10-minute choice.
+
 ## v1.5.1 - 2026-12-28
 
 - Added an append-only, dated prompt and decision history to `WORKFLOW.md`.
-- Recorded that Xcode, Android Studio, and Roblox Studio were installed.
 - Preserved the existing workflow loop unchanged.
-
-## v1.5.0 - 2026-12-28
-
-- Added a separate, trademark-free GeoGoal Academy education edition.
-- Added a PWA web prototype for flags, capitals, continents, and landmarks.
-- Added iOS and Android Capacitor wrapper shells.
-- Added starter Roblox data, server, and client scripts.
-- Added architecture, product-design, agent, test, and platform documentation.
-- Preserved the existing AmEx game unchanged at the repository root.
+- Corrected the direction to keep the original flag adventure UX unchanged and
+  stop separate capitals, landmarks, iOS, Android, and Roblox editions.
 
 ## v1.4.0 - 2026-12-28
 

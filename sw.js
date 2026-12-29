@@ -1,4 +1,4 @@
-/* Amex Flags service worker: offline play after the first load.
+/* Flag Goal Adventure service worker: offline play after the first load.
  *
  * On GitHub Pages this file must live at the REPO ROOT as sw.js (next to
  * index.html) so its scope covers the whole /amexflags/ site. The game
@@ -9,7 +9,7 @@
  * online; the cache is only the offline fallback. Old caches are deleted
  * on activate, so nobody stays stuck on an old version.
  */
-var CACHE_VERSION = "amex-flags-v1.4.0";
+var CACHE_VERSION = "flag-goal-adventure-v1.5.2";
 
 /* Paths are resolved against the service worker's own location, and both
    layouts are listed (root sw.js and assets/sw.js). Each file is cached
