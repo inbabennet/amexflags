@@ -6,6 +6,37 @@ local answerEvent = ReplicatedStorage:WaitForChild("GoalsAnswer")
 local roundEvent = ReplicatedStorage:WaitForChild("GoalsRound")
 local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
 
+Players.LocalPlayer.CharacterAdded:Connect(function(character)
+  task.wait()
+  for _, part in ipairs(character:GetDescendants()) do
+    if part:IsA("BasePart") then
+      part.Transparency = 1
+      part.CastShadow = false
+    elseif part:IsA("Decal") then
+      part.Transparency = 1
+    end
+  end
+end)
+
+pcall(function()
+  local character = Players.LocalPlayer.Character
+  if character then
+    for _, part in ipairs(character:GetDescendants()) do
+      if part:IsA("BasePart") then
+        part.Transparency = 1
+        part.CastShadow = false
+      end
+    end
+  end
+end)
+
+pcall(function()
+  local camera = workspace.CurrentCamera
+  camera.CameraType = Enum.CameraType.Scriptable
+  camera.FieldOfView = 62
+  camera.CFrame = CFrame.lookAt(Vector3.new(0, 42, 115), Vector3.new(0, 24, 0))
+end)
+
 local gui = Instance.new("ScreenGui")
 gui.Name = "Goals"
 gui.ResetOnSpawn = false
@@ -30,6 +61,20 @@ prompt.TextScaled = true
 prompt.TextColor3 = Color3.fromRGB(18, 63, 115)
 prompt.Parent = panel
 
+local flag = Instance.new("TextLabel")
+flag.Name = "Flag"
+flag.Size = UDim2.fromScale(0.22, 0.16)
+flag.Position = UDim2.fromScale(0.39, 0.24)
+flag.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+flag.Font = Enum.Font.FredokaOne
+flag.TextScaled = true
+flag.Text = "🌍"
+flag.Parent = panel
+
+local flagCorner = Instance.new("UICorner")
+flagCorner.CornerRadius = UDim.new(0, 12)
+flagCorner.Parent = flag
+
 local score = Instance.new("TextLabel")
 score.Size = UDim2.new(1, 0, 0.12, 0)
 score.Position = UDim2.fromScale(0, 0.24)
@@ -53,6 +98,19 @@ layout.Parent = answers
 
 questionEvent.OnClientEvent:Connect(function(question)
   prompt.Text = question.Prompt
+  local countryFlags = {
+    gb="🇬🇧", fr="🇫🇷", es="🇪🇸", pt="🇵🇹", it="🇮🇹", de="🇩🇪",
+    nl="🇳🇱", be="🇧🇪", ch="🇨🇭", at="🇦🇹", pl="🇵🇱", gr="🇬🇷",
+    se="🇸🇪", no="🇳🇴", fi="🇫🇮", dk="🇩🇰", ie="🇮🇪", is="🇮🇸",
+    hr="🇭🇷", ua="🇺🇦", ro="🇷🇴", hu="🇭🇺", cz="🇨🇿", us="🇺🇸",
+    ca="🇨🇦", mx="🇲🇽", cu="🇨🇺", br="🇧🇷", ar="🇦🇷", cl="🇨🇱",
+    pe="🇵🇪", co="🇨🇴", eg="🇪🇬", ng="🇳🇬", ke="🇰🇪", za="🇿🇦",
+    ma="🇲🇦", gh="🇬🇭", et="🇪🇹", dz="🇩🇿", mg="🇲🇬", cn="🇨🇳",
+    ["in"]="🇮🇳", jp="🇯🇵", kr="🇰🇷", th="🇹🇭", vn="🇻🇳", id="🇮🇩",
+    ph="🇵🇭", my="🇲🇾", tr="🇹🇷", sa="🇸🇦", ir="🇮🇷", iq="🇮🇶",
+    pk="🇵🇰", mn="🇲🇳", au="🇦🇺", nz="🇳🇿", pg="🇵🇬",
+  }
+  flag.Text = countryFlags[question.CountryCode] or "🌍"
   for _, child in ipairs(answers:GetChildren()) do
     if child:IsA("TextButton") then child:Destroy() end
   end

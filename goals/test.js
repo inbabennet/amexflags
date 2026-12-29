@@ -35,6 +35,16 @@ const goalsDataSource = fs.readFileSync(path.join(root, "roblox", "GoalsData.lua
 check(goalsDataSource.includes("GoalsData.RandomCountry = function()"), "Roblox country function uses Studio-compatible syntax");
 check(goalsDataSource.includes("GoalsData.MakeChoices = function(answer)"), "Roblox choices function uses Studio-compatible syntax");
 
+const goalsServerSource = fs.readFileSync(path.join(root, "roblox", "GoalsServer.server.lua"), "utf8");
+check(goalsServerSource.includes('Name = "Globe"'), "Roblox scene creates a globe");
+check(goalsServerSource.includes('Name = "Pitch"'), "Roblox scene creates a stadium pitch");
+check(goalsServerSource.includes('Name = "LightBlueFans"'), "Roblox scene creates light-blue fans");
+
+const goalsClientSource = fs.readFileSync(path.join(root, "roblox", "GoalsClient.client.lua"), "utf8");
+check(goalsClientSource.includes("part.Transparency = 1"), "Roblox client hides the default avatar");
+check(goalsClientSource.includes("CameraType = Enum.CameraType.Scriptable"), "Roblox client uses a game presentation camera");
+check(goalsClientSource.includes('local flag = Instance.new("TextLabel")'), "Roblox question panel includes a flag");
+
 const sourceFiles = [
   path.join(root, "README.md"),
   path.join(root, "web", "index.html"),
