@@ -22,6 +22,7 @@ check(!/American Express|Brighton|Hove Albion|AmEx|Amex/i.test(html),
 
 check(fs.existsSync(manifest), "Clean PWA manifest exists");
 check(fs.existsSync(path.join(root, "web", "sw.js")), "Clean PWA service worker exists");
+check(fs.existsSync(path.join(root, "index.html")), "Clean Goals landing page exists");
 check(fs.existsSync(path.join(root, "ios", "capacitor.config.json")), "iOS wrapper configuration exists");
 check(fs.existsSync(path.join(root, "android", "capacitor.config.json")), "Android wrapper configuration exists");
 check(fs.existsSync(path.join(root, "roblox", "README.md")), "Roblox implementation folder exists");

@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.6.1 - 2026-12-29
+
+- Added a stable `/goals/` landing page for the clean publishable edition.
+- Fixed the Goals PWA start URL and scope.
+- Bumped the Goals service-worker cache version.
+
 ## v1.6.0 - 2026-12-28
 
 - Added a separate clean publishable **Goals** edition.
