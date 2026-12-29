@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.1.0 - 2026-12-28
+
+- Big orange Pass button beside the flag, under Hint, for countries you cannot find or do not know.
+- Pass skips the flag with no goal and no try counted, tells you which country it was, and shows the next flag while the clock keeps running.
+- Passes are counted and shown on the full-time screen alongside Goals, Tries, and Accuracy.
+- Pass is disabled while paused.
+
 ## v1.0.0 - 2026-12-28
 
 First playable version.

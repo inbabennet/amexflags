@@ -85,12 +85,16 @@
   }
   #flagCaption { font-family: ui-rounded, "Baloo 2", system-ui, sans-serif; font-weight: 800; font-size: 17px; color: #0057b8; margin-top: 5px; line-height: 1.15; }
   #flagSub { font-size: 12.5px; font-weight: 800; color: #5b7a99; }
-  #hintBtn {
-    border-radius: 20px; border: 4px solid #b7791f; background: #ffd94d; color: #5c3d00;
-    font-family: inherit; font-weight: 900; font-size: 17px; padding: 10px 8px; cursor: pointer; white-space: nowrap;
-    box-shadow: 0 14px 34px rgba(3,30,60,.4); min-width: 84px;
+  #dockActions { display: flex; flex-direction: column; gap: 10px; }
+  #hintBtn, #passBtn {
+    flex: 1; border-radius: 20px; font-family: inherit; font-weight: 900; font-size: 19px;
+    padding: 10px 8px; cursor: pointer; white-space: nowrap; min-width: 104px; min-height: 64px;
+    box-shadow: 0 14px 34px rgba(3,30,60,.4);
   }
-  #hintBtn:active { transform: scale(.96); }
+  #hintBtn { border: 4px solid #b7791f; background: #ffd94d; color: #5c3d00; }
+  #passBtn { border: 4px solid #c2410c; background: #ff8a3d; color: #fff; text-shadow: 0 1px 2px rgba(124,45,18,.45); }
+  #hintBtn:active, #passBtn:active:not(:disabled) { transform: scale(.96); }
+  #passBtn:disabled { opacity: .45; filter: grayscale(.5); cursor: not-allowed; box-shadow: none; }
   #dragFlag {
     position: fixed; z-index: 60; width: 150px; height: 100px; object-fit: contain;
     border: 4px solid #0057b8; border-radius: 14px; background: #fff;
@@ -177,8 +181,8 @@
   .secondBtn:active { transform: scale(.98); }
   .credit { margin: 14px 0 0; font-size: 11.5px; font-weight: 700; color: #8aa5bd; }
   #pauseFlag { width: 170px; height: 114px; object-fit: contain; border: 3px solid #d7e6f5; border-radius: 12px; background: #f4f9ff; }
-  .statRow { display: flex; gap: 10px; justify-content: center; margin: 14px 0 6px; }
-  .stat { flex: 1; background: #eaf4ff; border: 3px solid #bcd9f7; border-radius: 18px; padding: 10px 4px; }
+  .statRow { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 14px 0 6px; }
+  .stat { flex: 1 1 96px; background: #eaf4ff; border: 3px solid #bcd9f7; border-radius: 18px; padding: 10px 4px; }
   .stat .v { font-family: ui-rounded, "Baloo 2", system-ui, sans-serif; font-size: 34px; font-weight: 800; color: #0057b8; line-height: 1; font-variant-numeric: tabular-nums; }
   .stat .k { font-size: 11.5px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: #5b7a99; margin-top: 3px; }
   #foundTitle { font-weight: 900; color: #173d63; margin: 14px 0 8px; font-size: 16px; }
@@ -200,7 +204,8 @@
     .hudBtn { min-width: 78px; min-height: 44px; font-size: 14.5px; padding: 6px 10px; }
     #flagCard { min-width: 164px; padding: 8px 12px 7px; }
     #flagImg { width: 124px; height: 84px; }
-    #hintBtn { min-width: 72px; font-size: 15px; }
+    #hintBtn, #passBtn { min-width: 88px; min-height: 58px; font-size: 17px; }
+    #dock { gap: 8px; }
     #zoomCtl { right: 8px; }
     .zoomBtn { width: 50px; height: 50px; }
     #message { top: calc(112px + env(safe-area-inset-top, 0px)); }
@@ -250,7 +255,10 @@
     <div id="flagCaption">Find this flag!</div>
     <div id="flagSub">Drag it onto the globe, or tap its country</div>
   </div>
-  <button id="hintBtn" type="button">Hint</button>
+  <div id="dockActions">
+    <button id="hintBtn" type="button">Hint</button>
+    <button id="passBtn" type="button" disabled aria-label="Pass: skip this flag and get a new one">Pass &#8594;</button>
+  </div>
 </div>
 <img id="dragFlag" alt="" draggable="false">
 
@@ -261,7 +269,7 @@
     <div class="steps">
       <div class="step"><span class="n">1</span><span>Look at the mystery flag.</span></div>
       <div class="step"><span class="n">2</span><span>Spin and zoom the giant globe. Drag the flag onto its country, or tap the country.</span></div>
-      <div class="step"><span class="n">3</span><span>Right country scores a goal. How many can you score in 2 minutes?</span></div>
+      <div class="step"><span class="n">3</span><span>Right country scores a goal. Stuck? Tap Pass for a new flag. How many can you score in 2 minutes?</span></div>
     </div>
     <button class="bigBtn" id="playBtn" type="button">Play</button>
     <p class="credit">Country shapes: Natural Earth (world-atlas). Flags: FlagCDN.</p>
@@ -286,6 +294,7 @@
     <div class="statRow">
       <div class="stat"><div class="v" id="endGoals">0</div><div class="k">Goals</div></div>
       <div class="stat"><div class="v" id="endAttempts">0</div><div class="k">Tries</div></div>
+      <div class="stat"><div class="v" id="endPasses">0</div><div class="k">Passes</div></div>
       <div class="stat"><div class="v" id="endAccuracy">0%</div><div class="k">Accuracy</div></div>
     </div>
     <div id="foundTitle">Countries you found</div>
@@ -952,7 +961,7 @@ function updateConfetti() {
 var GAME_SECONDS = 120;
 var mode = "ready"; /* ready | playing | paused | celebrating | finished */
 var deck = [], current = null;
-var goals = 0, attempts = 0, streak = 0, hintsUsed = 0, hintLevel = 0;
+var goals = 0, attempts = 0, passes = 0, streak = 0, hintsUsed = 0, hintLevel = 0;
 var found = [], foundIds = {}, mapDirty = false;
 var remainingMs = GAME_SECONDS * 1000, endAt = 0, celebrateTimer = null;
 var rotY = -(90 + 14) * Math.PI / 180, rotX = 0.32;
@@ -962,7 +971,7 @@ var targetRotY = null, targetRotX = null;
 var els = {};
 ["scoreVal", "streak", "timerVal", "timerPlate", "timerBar", "message", "flagImg", "flagCard",
  "goalBanner", "goalCountry", "startOverlay", "pauseOverlay", "endOverlay", "pauseFlag", "pauseInfo",
- "endLine", "endGoals", "endAttempts", "endAccuracy", "foundList", "foundTitle", "dragFlag"].forEach(function (id) {
+ "endLine", "endGoals", "endAttempts", "endPasses", "endAccuracy", "foundList", "foundTitle", "dragFlag", "passBtn"].forEach(function (id) {
   els[id] = document.getElementById(id);
 });
 var messageTimer = null;
@@ -979,10 +988,15 @@ function shuffle(arr) {
   }
   return arr;
 }
+function updatePassBtn() {
+  els.passBtn.disabled = mode !== "playing";
+}
 function nextFlag() {
   if (!deck.length) {
     deck = shuffle(POOL.slice());
-    if (current && deck[0].id === current.id) deck.push(deck.shift());
+    if (current && deck[deck.length - 1].id === current.id) {
+      var t = deck[0]; deck[0] = deck[deck.length - 1]; deck[deck.length - 1] = t;
+    }
   }
   current = deck.pop();
   hintLevel = 0;
@@ -1002,7 +1016,7 @@ function updateTimerDisplay(ms) {
   els.timerPlate.classList.toggle("low", ms <= 10000 && (mode === "playing" || mode === "celebrating"));
 }
 function resetGame() {
-  goals = 0; attempts = 0; streak = 0; hintsUsed = 0;
+  goals = 0; attempts = 0; passes = 0; streak = 0; hintsUsed = 0;
   found = []; foundIds = {}; deck = [];
   clearPins();
   if (mapDirty) { paintBaseMap(); mapTexture.needsUpdate = true; mapDirty = false; }
@@ -1019,6 +1033,7 @@ function startGame() {
   resetGame();
   nextFlag();
   mode = "playing";
+  updatePassBtn();
   endAt = performance.now() + remainingMs;
   els.startOverlay.hidden = true;
   els.endOverlay.hidden = true;
@@ -1031,6 +1046,7 @@ function pauseGame() {
   if (mode === "celebrating") { clearTimeout(celebrateTimer); nextFlag(); }
   remainingMs = Math.max(0, endAt - performance.now());
   mode = "paused";
+  updatePassBtn();
   cheerTarget = 0;
   els.pauseFlag.src = els.flagImg.src;
   els.pauseInfo.textContent = "Goals so far: " + goals + "  ·  Time left: " + formatTime(remainingMs);
@@ -1041,12 +1057,14 @@ function resumeGame() {
   if (mode !== "paused") return;
   ensureAudio();
   mode = "playing";
+  updatePassBtn();
   endAt = performance.now() + remainingMs;
   els.pauseOverlay.hidden = true;
   showMessage("Back in the game!");
 }
 function finishGame() {
   mode = "finished";
+  updatePassBtn();
   remainingMs = 0;
   updateTimerDisplay(0);
   cheerTarget = goals > 0 ? 1 : 0;
@@ -1055,6 +1073,7 @@ function finishGame() {
   if (goals > 0) { cheerSound(); burstConfetti(); }
   els.endGoals.textContent = goals;
   els.endAttempts.textContent = attempts;
+  els.endPasses.textContent = passes;
   els.endAccuracy.textContent = attempts ? Math.round(goals / attempts * 100) + "%" : "0%";
   els.endLine.textContent =
     goals >= 15 ? "World champion! The Brighton fans are singing your name." :
@@ -1096,6 +1115,7 @@ function placeAt(lon, lat) {
     addPin(current);
     updateHud();
     mode = "celebrating";
+    updatePassBtn();
     els.goalCountry.textContent = "That is " + current.name + "!";
     els.goalBanner.classList.remove("show");
     void els.goalBanner.offsetWidth;
@@ -1107,6 +1127,7 @@ function placeAt(lon, lat) {
       cheerTarget = 0;
       if (mode !== "celebrating") return;
       mode = "playing";
+      updatePassBtn();
       nextFlag();
       showMessage("New flag! Where does this one belong?");
     }, 1900);
@@ -1124,6 +1145,15 @@ function placeAt(lon, lat) {
   wrongSound();
   shakeFlag();
   return "wrong";
+}
+/* Pass: skip a flag you cannot find. No goal, no try counted, clock keeps running. */
+function passFlag() {
+  if (mode !== "playing" || !current) return;
+  ensureAudio();
+  var skipped = current;
+  passes++;
+  nextFlag();
+  showMessage("Passed. That was " + skipped.name + ". New flag, you have got this!");
 }
 function shakeFlag() {
   els.flagCard.classList.remove("shake");
@@ -1153,6 +1183,7 @@ document.getElementById("hintBtn").addEventListener("click", function () {
 });
 
 /* Buttons */
+els.passBtn.addEventListener("click", passFlag);
 document.getElementById("playBtn").addEventListener("click", startGame);
 document.getElementById("againBtn").addEventListener("click", startGame);
 document.getElementById("pauseBtn").addEventListener("click", function () {
@@ -1361,10 +1392,10 @@ requestAnimationFrame(frame);
 /* Small handle for testing the game logic */
 window.SoccerFlagGame = {
   state: function () {
-    return { mode: mode, goals: goals, attempts: attempts, current: current && current.name,
+    return { mode: mode, goals: goals, attempts: attempts, passes: passes, current: current && current.name,
              remainingMs: Math.round(remainingMs), cheer: cheer, zoom: zoom, fans: fans.length };
   },
-  start: startGame, pause: pauseGame, resume: resumeGame,
+  start: startGame, pause: pauseGame, resume: resumeGame, pass: passFlag, finish: finishGame,
   placeAt: placeAt, countryAt: countryAt, setZoom: setZoom,
   currentCountry: function () { return current; }
 };

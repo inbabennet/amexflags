@@ -10,6 +10,7 @@ A flag is shown. Place it on the correct country on the 3D globe in the middle o
 - Drag to spin the globe. Pinch, scroll, or use the zoom buttons to zoom. Only the globe moves, the stadium stays fixed.
 - Use Pause when you need thinking time. The clock stops.
 - Use Hint if you are stuck.
+- Use Pass to skip a country you cannot find or do not know. It tells you which country it was, and the clock keeps running.
 - Correct country scores 1 goal. At full time you see goals, tries, accuracy, and the countries you found.
 
 ## Tech notes
