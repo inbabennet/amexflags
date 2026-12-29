@@ -1,6 +1,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Data = require(script.Parent.Parent.Modules.GoalsData)
+local Modules = ReplicatedStorage:WaitForChild("Modules")
+local Data = require(Modules:WaitForChild("GoalsData"))
 
 local questionEvent = ReplicatedStorage:FindFirstChild("GoalsQuestion")
 if not questionEvent then

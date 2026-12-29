@@ -60,12 +60,13 @@ GoalsData.Countries = {
   { Code="au", Name="Australia", Continent="Oceania", Lat=-25.3, Lon=133.8 },
   { Code="nz", Name="New Zealand", Continent="Oceania", Lat=-41.8, Lon=172.8 },
   { Code="pg", Name="Papua New Guinea", Continent="Oceania", Lat=-6.3, Lon=146.0 },
+}
 
-function GoalsData.RandomCountry()
+GoalsData.RandomCountry = function()
   return GoalsData.Countries[math.random(#GoalsData.Countries)]
 end
 
-function GoalsData.MakeChoices(answer)
+GoalsData.MakeChoices = function(answer)
   local choices = { answer.Name }
   local used = { [answer.Name] = true }
   while #choices < 4 do

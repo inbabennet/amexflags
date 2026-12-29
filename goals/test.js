@@ -31,6 +31,10 @@ check(fs.existsSync(path.join(root, "roblox", "GoalsData.lua")), "Roblox country
 check(fs.existsSync(path.join(root, "roblox", "GoalsServer.server.lua")), "Roblox server script exists");
 check(fs.existsSync(path.join(root, "roblox", "GoalsClient.client.lua")), "Roblox client script exists");
 
+const goalsDataSource = fs.readFileSync(path.join(root, "roblox", "GoalsData.lua"), "utf8");
+check(goalsDataSource.includes("GoalsData.RandomCountry = function()"), "Roblox country function uses Studio-compatible syntax");
+check(goalsDataSource.includes("GoalsData.MakeChoices = function(answer)"), "Roblox choices function uses Studio-compatible syntax");
+
 const sourceFiles = [
   path.join(root, "README.md"),
   path.join(root, "web", "index.html"),

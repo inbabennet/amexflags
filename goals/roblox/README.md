@@ -18,3 +18,17 @@ The first implementation should use:
 - The Flags level data is in `GoalsData.lua`.
 - `GoalsServer.server.lua` validates answers and runs timed rounds.
 - `GoalsClient.client.lua` provides the touch and desktop answer interface.
+
+## Latest Studio fix
+
+The Roblox module must use assignment syntax for the two table functions:
+
+```lua
+GoalsData.RandomCountry = function()
+  -- ...
+end
+
+GoalsData.MakeChoices = function(answer)
+  -- ...
+end
+```
