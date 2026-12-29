@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.3.0 - 2026-12-28
+
+- Renamed the game to Flags in Amex everywhere players see it, including the iPad app name.
+- iPad globe navigation fixed: globe fits the screen by default in portrait and landscape, pinch zoom around the fingers with two-finger pan, big zoom buttons, Reset View, and page scroll no longer fights the game.
+
 ## v1.2.0 - 2026-12-28
 
 - Placed flags are now small map pins on a pole, capped in screen size, so zooming into Europe no longer covers neighboring countries. Goal moment pops, then shrinks to pin size.

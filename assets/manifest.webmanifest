@@ -17,10 +17,10 @@
     }
   ],
   "lang": "en",
-  "name": "Amex Flags",
+  "name": "Flags in Amex",
   "orientation": "any",
   "scope": "../",
-  "short_name": "Amex Flags",
+  "short_name": "Flags in Amex",
   "start_url": "../index.html",
   "theme_color": "#0057b8"
 }
