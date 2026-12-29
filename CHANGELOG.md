@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.1.1 - 2026-12-28
+
+- Fixed broken flag image in the dock: all 59 flags are inlined into the game file and preloaded, so a real flag always shows.
+- Fixed North Pole rendering: Russia crossing the map seam was drawn across the whole map, creating a green disc and rings at the pole. Map drawing and tap detection now handle the seam, northern country shapes are accurate, and Antarctica closes through the South Pole.
+
 ## v1.1.0 - 2026-12-28
 
 - Big orange Pass button beside the flag, under Hint, for countries you cannot find or do not know.
