@@ -9,7 +9,7 @@
  * online; the cache is only the offline fallback. Old caches are deleted
  * on activate, so nobody stays stuck on an old version.
  */
-var CACHE_VERSION = "amex-flags-v1.3.0";
+var CACHE_VERSION = "amex-flags-v1.3.1";
 
 /* Paths are resolved against the service worker's own location, and both
    layouts are listed (root sw.js and assets/sw.js). Each file is cached

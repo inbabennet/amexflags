@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.3.1 - 2026-12-28
+
+- Renamed Flags in Amex to Flags in AmEx, capital E, everywhere players see it.
+
 ## v1.3.0 - 2026-12-28
 
 - Renamed the game to Flags in Amex everywhere players see it, including the iPad app name.
