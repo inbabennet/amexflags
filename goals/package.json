@@ -3,6 +3,8 @@
   "private": true,
   "scripts": {
     "serve": "npx serve web",
-    "test": "node test.js"
+    "test": "node test.js",
+    "roblox:serve": "cd roblox && \"$HOME/.local/bin/rojo\" serve default.project.json",
+    "roblox:test": "node test.js"
   }
 }

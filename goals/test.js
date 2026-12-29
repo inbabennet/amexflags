@@ -44,6 +44,18 @@ const goalsClientSource = fs.readFileSync(path.join(root, "roblox", "GoalsClient
 check(goalsClientSource.includes("part.Transparency = 1"), "Roblox client hides the default avatar");
 check(goalsClientSource.includes("CameraType = Enum.CameraType.Scriptable"), "Roblox client uses a game presentation camera");
 check(goalsClientSource.includes('local flag = Instance.new("TextLabel")'), "Roblox question panel includes a flag");
+check(goalsServerSource.includes("Name = \"CountryMarkers\""), "Roblox globe creates country markers");
+check(goalsServerSource.includes("roundLength = 120"), "Roblox two-minute default exists");
+check(goalsServerSource.includes("wrongTries[player] >= 5"), "Roblox five-try reveal exists");
+check(goalsServerSource.includes("accuracy"), "Roblox full-time accuracy exists");
+check(goalsClientSource.includes("Enum.KeyCode.ButtonStart"), "Roblox Xbox pause control exists");
+check(goalsClientSource.includes("minusButton"), "Roblox minute selector exists");
+check(goalsClientSource.includes("UserInputType.Touch"), "Roblox drag supports touch");
+check(goalsClientSource.includes("MouseWheel"), "Roblox globe zoom is supported");
+check(goalsClientSource.includes("cameraYaw"), "Roblox globe orbit is supported");
+check(goalsClientSource.includes("burstConfetti"), "Roblox goal confetti exists");
+check(goalsClientSource.includes("cheerCrowd"), "Roblox crowd cheer exists");
+check(goalsClientSource.includes("Found"), "Roblox full-time found-country reporting exists");
 
 const sourceFiles = [
   path.join(root, "README.md"),

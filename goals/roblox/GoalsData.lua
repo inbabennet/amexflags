@@ -69,6 +69,7 @@ end
 GoalsData.MakeChoices = function(answer)
   local choices = { answer.Name }
   local used = { [answer.Name] = true }
+
   while #choices < 4 do
     local candidate = GoalsData.Countries[math.random(#GoalsData.Countries)].Name
     if not used[candidate] then
@@ -76,10 +77,12 @@ GoalsData.MakeChoices = function(answer)
       table.insert(choices, candidate)
     end
   end
+
   for index = #choices, 2, -1 do
     local other = math.random(index)
     choices[index], choices[other] = choices[other], choices[index]
   end
+
   return choices
 end
 

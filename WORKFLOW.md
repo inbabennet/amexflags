@@ -84,6 +84,33 @@ understand why choices were made. It does not replace the approval loop above.
   built only from the child's prompts and ideas.
 - User: "let's build it all platforms"
 
+### 2026-12-29
+
+- User: "are you not able to build this yourself?"
+- User: "build it"
+- User requested an exact complete single-player Roblox game:
+  "I want to show it on an xbox for my kid to play"
+- User approved work on:
+  - the original stadium, globe, and fan scene
+  - drag-and-drop or tap flag placement
+  - globe spin and zoom
+  - goal and crowd effects
+  - confetti
+  - Hint, Pass, Pause, and Resume
+  - five tries and answer reveal
+  - full-time goals, tries, passes, accuracy, and countries found
+  - Xbox/controller support
+- User: "build all of these and make this a memory for all future builds
+  don't engage till you are done building the milestone and tests"
+
+### Permanent build-memory rule
+
+Future coding agents must treat the above complete Roblox parity milestone as
+the active build target until it passes source validation and a private
+Roblox/Xbox test. Do not stop after a partial quiz, shell, or visual mockup.
+Do not remove or replace the original branded game. Do not invent future
+geography levels unless the child approves a separate READY TO BUILD item.
+
 ### Decision record
 
 - Keep the original AmEx game unchanged at the repository root.

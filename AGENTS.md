@@ -38,6 +38,9 @@ Do not read or build ideas that are still in `NEW IDEAS`.
   collection, and direct purchases.
 - Add capitals, continents, landmarks, or other learning modes only when the
   child's prompt and the approved `READY TO BUILD` item explicitly request it.
+- For Roblox, complete the milestone listed in `WORKFLOW.md` before stopping:
+  stadium, globe, flag placement, spin and zoom, controls, answer reveal,
+  celebrations, full-time results, and Xbox/controller support.
 - Do not add dependencies or build platforms unless the approved task requires
   them.
 - Do not install or publish to app stores, Roblox, or other platforms without
