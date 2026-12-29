@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.5.1 - 2026-12-28
+
+- Added an append-only, dated prompt and decision history to `WORKFLOW.md`.
+- Recorded that Xcode, Android Studio, and Roblox Studio were installed.
+- Preserved the existing workflow loop unchanged.
+
 ## v1.5.0 - 2026-12-28
 
 - Added a separate, trademark-free GeoGoal Academy education edition.
