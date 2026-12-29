@@ -27,3 +27,18 @@ continents, or other levels are invented here.
 
 The clean edition has no club, stadium, sponsor, competition, or commercial
 trademark branding.
+
+## Store and release
+
+See [PRIVACY_POLICY.md](PRIVACY_POLICY.md) and
+[STORE_READINESS.md](STORE_READINESS.md) before any public submission.
+
+## Build status
+
+- Web/PWA: route and source checks pass
+- Android: debug APK builds successfully
+- iOS: Xcode Simulator build succeeds
+- Roblox: complete Flags data and server/client scripts are present
+
+Store signing, account setup, store listings, and public publishing remain
+parent-controlled actions rather than repository build steps.

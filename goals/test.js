@@ -22,6 +22,7 @@ check(!/American Express|Brighton|Hove Albion|AmEx|Amex/i.test(html),
 
 check(fs.existsSync(manifest), "Clean PWA manifest exists");
 check(fs.existsSync(path.join(root, "web", "sw.js")), "Clean PWA service worker exists");
+check(fs.existsSync(path.join(root, "web", "assets", "icons", "icon-1024.png")), "Clean 1024-pixel app icon exists");
 check(fs.existsSync(path.join(root, "index.html")), "Clean Goals landing page exists");
 check(fs.existsSync(path.join(root, "ios", "capacitor.config.json")), "iOS wrapper configuration exists");
 check(fs.existsSync(path.join(root, "android", "capacitor.config.json")), "Android wrapper configuration exists");
@@ -29,6 +30,20 @@ check(fs.existsSync(path.join(root, "roblox", "README.md")), "Roblox implementat
 check(fs.existsSync(path.join(root, "roblox", "GoalsData.lua")), "Roblox country data exists");
 check(fs.existsSync(path.join(root, "roblox", "GoalsServer.server.lua")), "Roblox server script exists");
 check(fs.existsSync(path.join(root, "roblox", "GoalsClient.client.lua")), "Roblox client script exists");
+
+const sourceFiles = [
+  path.join(root, "README.md"),
+  path.join(root, "web", "index.html"),
+  path.join(root, "roblox", "GoalsData.lua"),
+  path.join(root, "roblox", "GoalsServer.server.lua"),
+  path.join(root, "roblox", "GoalsClient.client.lua"),
+];
+for (const sourceFile of sourceFiles) {
+  if (!fs.existsSync(sourceFile)) continue;
+  const source = fs.readFileSync(sourceFile, "utf8");
+  check(!/American Express|Brighton|Hove Albion|AmEx|Amex/i.test(source),
+    `No known commercial or club trademark appears in ${path.basename(sourceFile)}`);
+}
 
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 check(scripts.length >= 1, "Clean app has at least one inline application script");

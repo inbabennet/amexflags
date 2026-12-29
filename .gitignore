@@ -12,6 +12,13 @@ build/
 local.properties
 worldflags/android/android/.gradle/
 worldflags/android/android/app/build/
+android/android/capacitor-cordova-android-plugins/build/
+goals/android/android/.gradle/
+goals/android/android/app/build/
+goals/android/android/capacitor-cordova-android-plugins/build/
+goals/android/node_modules/
+goals/ios/node_modules/
+goals/ios/ios/build/
 worldflags/android/android/capacitor-cordova-android-plugins/build/
 
 # iOS

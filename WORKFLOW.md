@@ -82,6 +82,7 @@ understand why choices were made. It does not replace the approval loop above.
   platforms, let him come up with additional levels like capitals etc."
 - User selected clean edition name "Goals" and confirmed future levels should be
   built only from the child's prompts and ideas.
+- User: "let's build it all platforms"
 
 ### Decision record
 

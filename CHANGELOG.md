@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.6.3 - 2026-12-29
+
+- Added final clean Goals native and PWA icon artwork.
+- Rebuilt and verified the iOS Simulator app and Android debug app.
+- Completed clean platform source tests and removed generated build caches.
+
+## v1.6.2 - 2026-12-29
+
+- Completed clean **Goals** platform readiness for web/PWA, iOS, Android,
+  and Roblox.
+- Verified Android and iOS debug builds.
+- Added Roblox server-authoritative Flags round scripts and 59-country data.
+- Added privacy and store-readiness documentation.
+
 ## v1.6.1 - 2026-12-29
 
 - Added a stable `/goals/` landing page for the clean publishable edition.
