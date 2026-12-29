@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.2.0 - 2026-12-28
+
+- Placed flags are now small map pins on a pole, capped in screen size, so zooming into Europe no longer covers neighboring countries. Goal moment pops, then shrinks to pin size.
+- Installable as Amex Flags on iPad: app icon, standalone full-screen launch, stadium theme colors.
+- Offline play after first load with a versioned service worker. New releases update cleanly when online.
+
 ## v1.1.1 - 2026-12-28
 
 - Fixed broken flag image in the dock: all 59 flags are inlined into the game file and preloaded, so a real flag always shows.
