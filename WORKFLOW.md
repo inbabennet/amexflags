@@ -76,6 +76,12 @@ understand why choices were made. It does not replace the approval loop above.
   original files , except the trademark related stuff.. like amex, brighton etc.
   don't build the rest, like capitals landmarks etc. I want it to be fully his
   idea."
+- User clarified: "Not what I meant. ... Keep his original UX and mechanics..
+  keep his version separate, where he can have trademarks and stuff. build a
+  cleaner publish worthy one without trademarks and club references in all
+  platforms, let him come up with additional levels like capitals etc."
+- User selected clean edition name "Goals" and confirmed future levels should be
+  built only from the child's prompts and ideas.
 
 ### Decision record
 
@@ -84,7 +90,11 @@ understand why choices were made. It does not replace the approval loop above.
 - Replace only trademarks and identifiable commercial/club references when
  a future trademark-free edition is explicitly approved.
 - Do not add separate capitals, continents, landmarks, iOS, Android, or Roblox
- implementations unless a future approved change explicitly requests them.
+ implementations to the original branded game.
+- Keep the original branded game separate and unchanged.
+- Keep the clean "Goals" edition as the publishable edition across web/PWA,
+ iOS, Android, and Roblox.
+- Build extra levels only from the child's future approved prompts.
 - Keep the workflow approval loop unchanged.
 - Make every coding agent follow `AGENTS.md` and `WORKFLOW.md`.
 - Keep the first editions ad-free and tracker-free.

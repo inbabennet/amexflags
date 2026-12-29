@@ -1,6 +1,12 @@
-# Flag Goal Adventure
+# Amex Flags
 
-A soccer flag matching game set in an original world stadium.
+A soccer flag matching game set at the American Express Stadium, home of Brighton and Hove Albion.
+
+## Clean publishable edition
+
+The separate, trademark-free [Goals edition](/Users/abinathabbennet/workspace/amexflags/goals/) preserves the original
+gameplay and provides web/PWA, iOS, Android, and Roblox launch folders.
+The branded original remains unchanged in this repository root.
 
 Coding agents—including Muse—should follow [WORKFLOW.md](WORKFLOW.md) and
 [AGENTS.md](AGENTS.md). The approval and test process stays the same regardless

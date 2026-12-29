@@ -1,0 +1,26 @@
+{
+  "background_color": "#063a75",
+  "description": "Match flags to countries on a giant globe in an original world stadium.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "icons/icon.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "any",
+      "src": "icons/icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "lang": "en",
+  "name": "Goals",
+  "orientation": "any",
+  "scope": "../",
+  "short_name": "Goals",
+  "start_url": "../index.html",
+  "theme_color": "#0057b8"
+}

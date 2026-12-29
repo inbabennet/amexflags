@@ -1,0 +1,45 @@
+const fs = require("fs");
+const path = require("path");
+
+const root = __dirname;
+let failures = 0;
+function check(value, label) {
+  if (value) console.log(`PASS  ${label}`);
+  else { console.error(`FAIL  ${label}`); failures++; }
+}
+
+const webIndex = path.join(root, "web", "index.html");
+const manifest = path.join(root, "web", "assets", "manifest.webmanifest");
+const html = fs.readFileSync(webIndex, "utf8");
+
+check(html.includes("<h1>Goals</h1>"), "Clean title is Goals");
+check(html.includes('aria-pressed="true">Flags'), "Flags is the first level");
+check(html.includes("var selectedMinutes = 2"), "Two-minute default is configured");
+check(html.includes("Choose 1 to 10 minutes"), "One-to-ten-minute setting remains");
+check(html.includes("MAX_WRONG_TRIES = 5"), "Five-try reveal rule remains");
+check(!/American Express|Brighton|Hove Albion|AmEx|Amex/i.test(html),
+  "No known commercial or club trademark appears");
+
+check(fs.existsSync(manifest), "Clean PWA manifest exists");
+check(fs.existsSync(path.join(root, "web", "sw.js")), "Clean PWA service worker exists");
+check(fs.existsSync(path.join(root, "ios", "capacitor.config.json")), "iOS wrapper configuration exists");
+check(fs.existsSync(path.join(root, "android", "capacitor.config.json")), "Android wrapper configuration exists");
+check(fs.existsSync(path.join(root, "roblox", "README.md")), "Roblox implementation folder exists");
+check(fs.existsSync(path.join(root, "roblox", "GoalsData.lua")), "Roblox country data exists");
+check(fs.existsSync(path.join(root, "roblox", "GoalsServer.server.lua")), "Roblox server script exists");
+check(fs.existsSync(path.join(root, "roblox", "GoalsClient.client.lua")), "Roblox client script exists");
+
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+check(scripts.length >= 1, "Clean app has at least one inline application script");
+for (const match of scripts) {
+  try { new Function(match[1]); } catch (error) {
+    failures++;
+    console.error(`FAIL  Inline JavaScript syntax: ${error.message}`);
+  }
+}
+
+if (failures) {
+  console.error(`\n${failures} check(s) failed.`);
+  process.exit(1);
+}
+console.log("\nGoals platform preparation checks passed.");

@@ -1,0 +1,6 @@
+{
+  "appId": "academy.goals.app",
+  "appName": "Goals",
+  "webDir": "../web",
+  "bundledWebRuntime": false
+}

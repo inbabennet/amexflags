@@ -1,0 +1,29 @@
+# Goals
+
+Goals is the clean, publishable edition of the original flag adventure.
+
+It preserves the original UX and mechanics:
+
+- 3D globe in an original world stadium
+- Flag matching with drag or tap
+- 1–10-minute configurable matches
+- 2-minute default
+- Hint, Pass, Pause, and Resume
+- Five tries before the answer is revealed
+- Goal, crowd, confetti, accuracy, and full-time feedback
+
+## Level framework
+
+The first release contains the **Flags** level. The framework is ready for the
+child to add future levels through his own prompts. No capitals, landmarks,
+continents, or other levels are invented here.
+
+## Platforms
+
+- `web/` — PWA reference implementation
+- `ios/` — iOS wrapper shell
+- `android/` — Android wrapper shell
+- `roblox/` — Roblox edition folder
+
+The clean edition has no club, stadium, sponsor, competition, or commercial
+trademark branding.

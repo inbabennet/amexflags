@@ -1,0 +1,20 @@
+# Goals for Roblox
+
+The Roblox edition keeps the original flag-to-country goal mechanic and uses
+original stadium art, original crowds, and no commercial trademarks.
+
+It starts with the Flags level. Future levels such as capitals or landmarks
+must come from the child's approved prompts and be added one at a time.
+
+The first implementation should use:
+
+- Original 3D globe
+- Original world stadium
+- Drag or touch-compatible answer controls
+- 1–10-minute configurable rounds
+- 2-minute default
+- Hint, Pass, Pause, and score feedback
+- Server-authoritative answer validation
+- The Flags level data is in `GoalsData.lua`.
+- `GoalsServer.server.lua` validates answers and runs timed rounds.
+- `GoalsClient.client.lua` provides the touch and desktop answer interface.

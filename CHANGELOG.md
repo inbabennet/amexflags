@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.6.0 - 2026-12-28
+
+- Added a separate clean publishable **Goals** edition.
+- Preserved the original flag-and-globe UX, 2-minute default, configurable
+  1-to-10-minute timer, pass, hint, pause, and five-try reveal behavior.
+- Added a Flags level framework only; additional levels remain for the child's
+  future prompts.
+- Added clean PWA, iOS, Android, and Roblox folders.
+- Kept the original branded AmEx game unchanged at the repository root.
+
 ## v1.5.2 - 2026-12-28
 
 - Restored the original flag-adventure UX and removed the separate education,

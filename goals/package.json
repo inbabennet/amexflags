@@ -1,0 +1,8 @@
+{
+  "name": "goals",
+  "private": true,
+  "scripts": {
+    "serve": "npx serve web",
+    "test": "node test.js"
+  }
+}

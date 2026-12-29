@@ -23,8 +23,9 @@ Do not read or build ideas that are still in `NEW IDEAS`.
 
 - The original flag-adventure game remains at the repository root and keeps
   its existing UX.
-- Do not create separate geography editions or platform wrappers unless an
-  approved `READY TO BUILD` change explicitly requests them.
+- The [Goals edition](goals/) is the clean publishable separate edition.
+- Do not invent additional levels or platform behavior without the child's
+  approved prompt and the normal parent approval process.
 - Preserve the original flag-adventure UX, controls, globe, scoring, crowd,
   timers, hints, and pass behavior.
 
@@ -35,8 +36,8 @@ Do not read or build ideas that are still in `NEW IDEAS`.
 - Prefer small, complete versions.
 - Keep child-facing experiences free of accounts, tracking, chat, location
   collection, and direct purchases.
-- Do not add capitals, continents, landmarks, or other learning modes unless
-  the parent approves a separate change.
+- Add capitals, continents, landmarks, or other learning modes only when the
+  child's prompt and the approved `READY TO BUILD` item explicitly request it.
 - Do not add dependencies or build platforms unless the approved task requires
   them.
 - Do not install or publish to app stores, Roblox, or other platforms without
