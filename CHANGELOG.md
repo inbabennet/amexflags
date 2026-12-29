@@ -1,0 +1,16 @@
+# Changelog
+
+## v1.0.0 - 2026-12-28
+
+First playable version.
+
+- American Express Stadium scene with Brighton and Hove Albion signage, floodlights, advertising boards, and light blue jersey fans.
+- Humongous 3D globe in the middle of the pitch.
+- 59 countries with accurate Natural Earth country shapes and accurate flags.
+- Drag the flag onto the globe or tap the correct country to score 1 goal.
+- Exactly 2 minutes per match, with a full-time count of goals, tries, accuracy, and countries found.
+- Pause button freezes the clock, with Resume and Restart.
+- Hint button with 3 levels of help.
+- GOAL banner, confetti, jumping arms-up crowd, and cheer sound with mute on correct placements.
+- Spin and zoom move only the globe. The stadium and controls stay fixed.
+- Touch-first for iPad and phones, mouse works too. No login, no personal data.
